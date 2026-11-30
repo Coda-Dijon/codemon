@@ -74,7 +74,7 @@ Les autres jours, il peut aussi l'accorder pour un travail remarquable (tests ex
 
 Chaque exercice shiny rapporte **+30 XP**. Dès qu'une journée compte au moins une capture shiny, sa créature s'affiche en **version dorée** dans ta collection, et le compteur ✨ du classement augmente.
 
-> ⚠️ Le repo est **public** : tes demandes et les retours du formateur sont visibles de tous. Ne commite jamais tes inputs Advent of Code.
+> ⚠️ Le repo est **public** : tes demandes et les retours du formateur sont visibles de tous.
 
 ---
 
