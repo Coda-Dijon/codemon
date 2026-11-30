@@ -25,6 +25,8 @@ Chaque journée a sa créature. Elle grandit au fil des exercices validés **ce 
 | Forme 2 (évolution) | **tous** les exercices 🟡 de la journée |
 | Forme 3 (finale) | la forme 2 **et** au moins **un** exercice 🔴 |
 
+<p align="center"><img src="docs/evolution.svg" width="900" alt="Évolution de la créature du 10 décembre : Grepou (forme 1, un exercice validé), puis Pipelin (forme 2, les deux exercices jaunes validés), puis Unixaure (forme 3, un exercice rouge en plus), et la version shiny dorée d'Unixaure quand la contrainte du jour est respectée."></p>
+
 Une créature en forme 2 ou 3 te donne aussi le **badge d'arène** de la journée (les petits hexagones colorés du classement).
 
 ### Ton Codédex, sur un exemple
