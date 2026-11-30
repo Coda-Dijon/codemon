@@ -9,11 +9,17 @@ export const BASE = process.env.BASE_PATH ?? `/${REPO.split('/')[1]}/`;
 export const LEVEL_EMOJI: Record<Level, string> = { green: '🟢', yellow: '🟡', red: '🔴' };
 export const LEVEL_NAME: Record<Level, string> = { green: 'Échauffement', yellow: 'Cœur de la journée', red: 'Pour aller plus loin' };
 
-/** Libellé d'une option du formulaire d'issue : l'identifiant doit rester avant le premier « · ». */
-export const optionLabel = (e: Exercise) => `${e.id} · ${LEVEL_EMOJI[e.level]} ${e.title}`;
+/** Titre sans le préfixe « Chapitre 0 : », « Day 4 : » ou « Jour 11 : ». */
+export const shortTitle = (title: string) => title.replace(/^(Chapitre|Day|Jour)\s+\d+\s*:\s*/i, '');
+
+/**
+ * Libellé d'une option du formulaire d'issue, ex. « 7 décembre - Bug Bounty ».
+ * C'est ce texte qui revient dans le corps de l'issue : il doit être unique (vérifié par les tests).
+ */
+export const optionLabel = (e: Pick<Exercise, 'day' | 'title'>) => `${e.day} décembre - ${shortTitle(e.title)}`;
 
 export const requestUrl = (e: Exercise) =>
-  `${REPO_URL}/issues/new?template=capture.yml&title=${encodeURIComponent(`[Capture] ${e.id}`)}&exercise=${encodeURIComponent(optionLabel(e))}`;
+  `${REPO_URL}/issues/new?template=capture.yml&title=${encodeURIComponent(`[Capture] ${optionLabel(e)}`)}&exercise=${encodeURIComponent(optionLabel(e))}`;
 
 export const NEW_REQUEST_URL = `${REPO_URL}/issues/new?template=capture.yml`;
 

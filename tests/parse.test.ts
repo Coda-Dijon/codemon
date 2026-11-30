@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseContenu, slugify } from '../src/parse/contenu.ts';
 import { FlashcardsError, parseFlashcards } from '../src/parse/flashcards.ts';
+import { optionLabel } from '../src/config.ts';
 import { parseExerciseId } from '../src/parse/issue.ts';
 
 const contenu = parseContenu(readFileSync('contenu.md', 'utf8'));
@@ -78,23 +79,35 @@ describe('parseFlashcards', () => {
   });
 });
 
+describe('libellés du formulaire', () => {
+  it('ont la forme « 7 décembre - Bug Bounty » (préfixe Chapitre / Day / Jour retiré)', () => {
+    const label = (id: string) => optionLabel(contenu.exercises.find((e) => e.id === id)!);
+    expect(label('d07-chapitre-0-bug-bounty')).toBe('7 décembre - Bug Bounty');
+    expect(label('d10-day-1-calorie-counting')).toBe('10 décembre - Calorie Counting');
+    expect(label('d07-jour-11-un-bug-bloque-la-tournee')).toBe('7 décembre - Un bug bloque la tournée');
+    expect(label('d07-time-conversion')).toBe('7 décembre - Time Conversion');
+  });
+
+  it('sont uniques (sinon deux exercices seraient confondus)', () => {
+    const labels = contenu.exercises.map(optionLabel);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+});
+
 describe('parseExerciseId (corps d’issue du formulaire)', () => {
   const body = `### Exercice
 
-d10-calorie-counting · 🔴 Calorie Counting
+10 décembre - Calorie Counting
 
 ### Lien vers ton code
 
-https://github.com/lutin-alice/aoc/blob/main/day1.sh
+https://github.com/lutin-alice/aoc/blob/main/day1.sh`;
 
-### Ce dont tu es fier·e / ce qui t’a bloqué
-
-_No response_`;
-
-  it('lit l’identifiant avant le premier ·', () => expect(parseExerciseId(body)).toBe('d10-calorie-counting'));
-  it('renvoie undefined si le corps est mal formé', () => {
-    expect(parseExerciseId('Coucou')).toBeUndefined();
-    expect(parseExerciseId(null)).toBeUndefined();
-    expect(parseExerciseId('### Exercice\n\nn’importe quoi')).toBeUndefined();
+  it('retrouve l’exercice à partir de son libellé', () =>
+    expect(parseExerciseId(body, contenu.exercises)).toBe('d10-day-1-calorie-counting'));
+  it('renvoie undefined si le corps est mal formé ou l’exercice inconnu', () => {
+    expect(parseExerciseId('Coucou', contenu.exercises)).toBeUndefined();
+    expect(parseExerciseId(null, contenu.exercises)).toBeUndefined();
+    expect(parseExerciseId('### Exercice\n\n12 décembre - N’importe quoi', contenu.exercises)).toBeUndefined();
   });
 });

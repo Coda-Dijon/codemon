@@ -1,93 +1,83 @@
-# ⚠️ Fichier généré par `npm run gen:issue-form` depuis contenu.md : ne pas modifier à la main.
-name: 🎯 Demande de capture
-description: Fais valider un exercice par le formateur pour capturer ou faire évoluer une créature.
+# Fichier généré par `npm run gen:issue-form` depuis contenu.md : ne pas modifier à la main.
+name: Demande de capture
+description: Fais valider un exercice par le formateur.
 title: "[Capture] "
 labels: ["⏳ en attente"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Choisis l'exercice résolu **sans IA**, colle le lien vers ton code, puis envoie.
-        Le formateur posera ✅ (capture validée) ou 🔁 (à corriger : corrige puis commente « corrigé »).
-        🟢 échauffement · 🟡 cœur de la journée · 🔴 pour aller plus loin
   - type: dropdown
     id: exercise
     attributes:
       label: "Exercice"
+      description: L'exercice que tu as résolu sans IA.
       options:
-        - "d07-chapitre-0-bug-bounty · 🟢 Chapitre 0 : Bug Bounty"
-        - "d07-time-conversion · 🟢 Time Conversion"
-        - "d07-human-readable-time · 🟢 Human Readable Time"
-        - "d07-day-of-the-programmer · 🟡 Day of the Programmer"
-        - "d07-human-readable-duration-format · 🟡 Human readable duration format"
-        - "d07-day-4-repose-record · 🔴 Day 4 : Repose Record"
-        - "d07-jour-11-un-bug-bloque-la-tournee · 🔴 Jour 11 : Un bug bloque la tournée"
-        - "d08-leap-years · 🟢 Leap Years"
-        - "d08-day-4-passport-processing · 🟡 Day 4 : Passport Processing"
-        - "d08-day-7-camel-cards · 🟡 Day 7 : Camel Cards"
-        - "d08-ten-pin-bowling · 🔴 Ten-Pin Bowling"
-        - "d08-jour-6-une-histoire-de-poids · 🔴 Jour 6 : Une histoire de poids"
-        - "d09-temperatures · 🟢 Temperatures"
-        - "d09-day-1-sonar-sweep · 🟢 Day 1 : Sonar Sweep"
-        - "d09-breaking-the-records · 🟢 Breaking the Records"
-        - "d09-day-2-red-nosed-reports · 🟡 Day 2 : Red-Nosed Reports"
-        - "d09-day-9-mirage-maintenance · 🟡 Day 9 : Mirage Maintenance"
-        - "d09-jour-9-une-distance-en-traineau · 🔴 Jour 9 : Une distance en traîneau"
-        - "d09-jour-14-le-chemin-des-cadeaux · 🔴 Jour 14 : Le chemin des cadeaux"
-        - "d10-linux-shell-text-processing · 🟢 Linux Shell → Text Processing"
-        - "d10-chapitre-3-cron · 🟡 Chapitre 3 : cron"
-        - "d10-jour-3-le-script-fantome · 🟡 Jour 3 : Le script fantôme"
-        - "d10-day-1-calorie-counting · 🔴 Day 1 : Calorie Counting"
-        - "d10-jour-20-logistique-elfique · 🔴 Jour 20 : Logistique Elfique"
-        - "d11-day-1-no-time-for-a-taxicab · 🟢 Day 1 : No Time for a Taxicab"
-        - "d11-day-12-rain-risk · 🟡 Day 12 : Rain Risk"
-        - "d11-day-9-rope-bridge · 🟡 Day 9 : Rope Bridge"
-        - "d11-jour-10-la-quete-du-cadeau-parfait · 🟡 Jour 10 : La quête du cadeau parfait"
-        - "d11-mars-rover · 🔴 Mars Rover"
-        - "d14-domaine-regex · 🟢 Domaine Regex"
-        - "d14-regex-validate-pin-code · 🟢 Regex validate PIN code"
-        - "d14-regex-password-validation · 🟡 Regex Password Validation"
-        - "d14-day-3-mull-it-over · 🟡 Day 3 : Mull It Over"
-        - "d14-day-5-doesn-t-he-have-intern-elvish-drea · 🟡 Day 5 : Doesn't He Have Intern-Elvish Dreams?"
-        - "d14-sum-of-pairs · 🔴 Sum of Pairs"
-        - "d14-day-6-lanternfish · 🔴 Day 6 : Lanternfish"
-        - "d15-catalogue-deceptive-design · 🟢 Catalogue deceptive.design"
-        - "d15-jour-5-le-piege-de-la-date-infernale · 🟡 Jour 5 : Le piège de la date infernale"
-        - "d15-jour-13-la-marketplace-des-elfes · 🟡 Jour 13 : La marketplace des Elfes"
-        - "d15-chapitre-12-404-web-component · 🟡 Chapitre 12 : 404 / Web Component"
-        - "d15-jour-19-le-vrai-visage-du-pere-noel · 🔴 Jour 19 : Le vrai visage du Père Noël"
-        - "d15-reprendre-un-dark-pattern-trouve-le-mati · 🔴 Reprendre un dark pattern trouvé le matin et coder sa version éthique"
-        - "d16-decode-the-morse-code · 🟢 Decode the Morse code"
-        - "d16-caesar-cipher · 🟢 Caesar Cipher"
-        - "d16-chuck-norris · 🟡 Chuck Norris"
-        - "d16-ascii-art · 🟡 ASCII Art"
-        - "d16-decode-the-morse-code-advanced · 🟡 Decode the Morse code, advanced"
-        - "d16-chapitre-1-message-elfique-binaire-ascii · 🔴 Chapitre 1 : message elfique (binaire → ASCII)"
-        - "d16-jour-16-un-message-secret · 🔴 Jour 16 : Un message secret"
-        - "d16-decode-the-morse-code-for-real · 🔴 Decode the Morse code, for real"
-        - "d17-roman-numerals-encoder · 🟢 Roman Numerals Encoder"
-        - "d17-jour-6-une-histoire-de-poids · 🟢 Jour 6 : Une histoire de poids"
-        - "d17-chapitre-14-validation-des-codes-trainea · 🟡 Chapitre 14 : validation des codes traîneau"
-        - "d17-day-4-passport-processing · 🟡 Day 4 : Passport Processing"
-        - "d17-gilded-rose · 🔴 Gilded Rose"
-        - "d18-valid-parentheses · 🟢 Valid Parentheses"
-        - "d18-chapitre-6-robustesse-du-parsing-gqs · 🟡 Chapitre 6 : Robustesse du parsing GQS"
-        - "d18-jour-18-le-mystere-du-gqs · 🟡 Jour 18 : Le mystère du GQS"
-        - "d18-day-10-syntax-scoring · 🟡 Day 10 : Syntax Scoring"
-        - "d18-day-8-handheld-halting · 🔴 Day 8 : Handheld Halting"
-        - "d18-jour-17-if-elfe-refactor · 🔴 Jour 17 : if... elfe... refactor"
+        - "7 décembre - Bug Bounty"
+        - "7 décembre - Time Conversion"
+        - "7 décembre - Human Readable Time"
+        - "7 décembre - Day of the Programmer"
+        - "7 décembre - Human readable duration format"
+        - "7 décembre - Repose Record"
+        - "7 décembre - Un bug bloque la tournée"
+        - "8 décembre - Leap Years"
+        - "8 décembre - Passport Processing"
+        - "8 décembre - Camel Cards"
+        - "8 décembre - Ten-Pin Bowling"
+        - "8 décembre - Une histoire de poids"
+        - "9 décembre - Temperatures"
+        - "9 décembre - Sonar Sweep"
+        - "9 décembre - Breaking the Records"
+        - "9 décembre - Red-Nosed Reports"
+        - "9 décembre - Mirage Maintenance"
+        - "9 décembre - Une distance en traîneau"
+        - "9 décembre - Le chemin des cadeaux"
+        - "10 décembre - Linux Shell → Text Processing"
+        - "10 décembre - cron"
+        - "10 décembre - Le script fantôme"
+        - "10 décembre - Calorie Counting"
+        - "10 décembre - Logistique Elfique"
+        - "11 décembre - No Time for a Taxicab"
+        - "11 décembre - Rain Risk"
+        - "11 décembre - Rope Bridge"
+        - "11 décembre - La quête du cadeau parfait"
+        - "11 décembre - Mars Rover"
+        - "14 décembre - Domaine Regex"
+        - "14 décembre - Regex validate PIN code"
+        - "14 décembre - Regex Password Validation"
+        - "14 décembre - Mull It Over"
+        - "14 décembre - Doesn't He Have Intern-Elvish Dreams?"
+        - "14 décembre - Sum of Pairs"
+        - "14 décembre - Lanternfish"
+        - "15 décembre - Catalogue deceptive.design"
+        - "15 décembre - Le piège de la date infernale"
+        - "15 décembre - La marketplace des Elfes"
+        - "15 décembre - 404 / Web Component"
+        - "15 décembre - Le vrai visage du Père Noël"
+        - "15 décembre - Reprendre un dark pattern trouvé le matin et coder sa version éthique"
+        - "16 décembre - Decode the Morse code"
+        - "16 décembre - Caesar Cipher"
+        - "16 décembre - Chuck Norris"
+        - "16 décembre - ASCII Art"
+        - "16 décembre - Decode the Morse code, advanced"
+        - "16 décembre - message elfique (binaire → ASCII)"
+        - "16 décembre - Un message secret"
+        - "16 décembre - Decode the Morse code, for real"
+        - "17 décembre - Roman Numerals Encoder"
+        - "17 décembre - Une histoire de poids"
+        - "17 décembre - validation des codes traîneau"
+        - "17 décembre - Passport Processing"
+        - "17 décembre - Gilded Rose"
+        - "18 décembre - Valid Parentheses"
+        - "18 décembre - Robustesse du parsing GQS"
+        - "18 décembre - Le mystère du GQS"
+        - "18 décembre - Syntax Scoring"
+        - "18 décembre - Handheld Halting"
+        - "18 décembre - if... elfe... refactor"
     validations:
       required: true
   - type: input
     id: proof
     attributes:
       label: "Lien vers ton code"
-      description: Repo, fichier, gist… (lien public). Ne commite jamais tes inputs Advent of Code.
+      description: Lien public vers ton code (repo, fichier ou gist).
       placeholder: https://github.com/mon-login/entrainement/blob/main/jour-10/solution.sh
     validations:
       required: true
-  - type: textarea
-    id: notes
-    attributes:
-      label: "Ce dont tu es fier·e / ce qui t’a bloqué"
-      description: Facultatif.

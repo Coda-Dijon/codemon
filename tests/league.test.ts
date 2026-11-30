@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { classifyIssues, computeLeague, currentDay, LABELS, progressOf, stageOf, trainerLevel } from '../src/league.ts';
+import { optionLabel } from '../src/config.ts';
 import type { Capture, Creature, Exercise, Issue, Player } from '../src/types.ts';
 
 const ex = (id: string, day: number, level: Exercise['level']): Exercise => ({
@@ -27,7 +28,7 @@ const cap = (login: string, exerciseId: string, extra: Partial<Capture> = {}): C
 });
 const issue = (number: number, author: string, exerciseId: string, state: Issue['state'], labels: string[], at = '2026-12-07T10:00:00Z'): Issue => ({
   number, url: `https://x/${number}`, author, state, labels, createdAt: at, closedAt: state === 'closed' ? at : undefined,
-  body: `### Exercice\n\n${exerciseId} · titre\n\n### Lien vers ton code\n\nhttps://x`,
+  body: `### Exercice\n\n${optionLabel(exercises.find((e) => e.id === exerciseId) ?? { day: 99, title: exerciseId })}\n\n### Lien vers ton code\n\nhttps://x`,
 });
 
 describe('formes de créature', () => {

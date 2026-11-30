@@ -1,4 +1,4 @@
-import { parseExerciseId } from './parse/issue.ts';
+import { parseExerciseId, rawExercise } from './parse/issue.ts';
 import type { Capture, CaptureRequest, Day, Exercise, ExerciseStatus, Issue, Level, Player } from './types.ts';
 
 export const LABELS = {
@@ -37,7 +37,6 @@ const activeLogins = (players: Player[]) => new Set(players.filter((p) => p.acti
  * Les doublons (joueur, exercice) sont fusionnés : la plus ancienne capture compte, shiny/boss cumulés.
  */
 export function classifyIssues(issues: Issue[], exercises: Exercise[], players: Player[]) {
-  const known = new Set(exercises.map((e) => e.id));
   const active = activeLogins(players);
   const warnings: string[] = [];
   const byPair = new Map<string, Capture>();
@@ -46,9 +45,9 @@ export function classifyIssues(issues: Issue[], exercises: Exercise[], players: 
   for (const issue of [...issues].sort((a, b) => (a.closedAt ?? a.createdAt).localeCompare(b.closedAt ?? b.createdAt))) {
     const login = issue.author.toLowerCase();
     if (!active.has(login) || issue.labels.includes(LABELS.refused)) continue;
-    const exerciseId = parseExerciseId(issue.body);
-    if (!exerciseId || !known.has(exerciseId)) {
-      warnings.push(`Issue #${issue.number} ignorée : exercice inconnu (${exerciseId ?? 'illisible'})`);
+    const exerciseId = parseExerciseId(issue.body, exercises);
+    if (!exerciseId) {
+      warnings.push(`Issue #${issue.number} ignorée : exercice inconnu (${rawExercise(issue.body) ?? 'illisible'})`);
       continue;
     }
     if (issue.state === 'closed') {

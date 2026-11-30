@@ -22,7 +22,7 @@ players.forEach((login, p) => {
     const labels = state === 'closed' ? [LABELS.capture, ...(r < 0.06 ? [LABELS.shiny] : [])] : [r < 0.68 ? LABELS.toReview : LABELS.pending];
     issues.push({
       number: n, url: `https://github.com/Coda-Dijon/codemon/issues/${n}`, author: login, state, labels,
-      body: `### Exercice\n\n${optionLabel(e)}\n\n### Lien vers ton code\n\nhttps://github.com/${login}/training\n\n### Ce dont tu es fier·e / ce qui t’a bloqué\n\n_No response_`,
+      body: `### Exercice\n\n${optionLabel(e)}\n\n### Lien vers ton code\n\nhttps://github.com/${login}/training`,
       createdAt: at, closedAt: state === 'closed' ? at : undefined,
     });
     n++;

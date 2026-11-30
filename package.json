@@ -11,7 +11,6 @@
     "build": "tsx src/build.ts",
     "gen:issue-form": "tsx src/gen-issue-form.ts",
     "check:issue-form": "tsx src/gen-issue-form.ts --check",
-    "extract:sprites": "tsx scripts/extract-sprites.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "serve": "FAKE_ISSUES=tests/fixtures/issues.json PLAYERS_FILE=tests/fixtures/players.json TODAY=14 BASE_PATH=/ tsx src/build.ts && npx --yes serve@14.2.4 dist",

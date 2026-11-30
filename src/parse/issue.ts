@@ -1,7 +1,9 @@
+import { optionLabel } from '../config.ts';
+import type { Exercise } from '../types.ts';
+
 /** Titres des champs du formulaire d'issue (doivent correspondre à capture.yml). */
 export const FIELD_EXERCISE = 'Exercice';
 export const FIELD_PROOF = 'Lien vers ton code';
-export const FIELD_NOTES = 'Ce dont tu es fier·e / ce qui t’a bloqué';
 
 function section(body: string, heading: string): string | undefined {
   const lines = body.split(/\r?\n/);
@@ -16,11 +18,14 @@ function section(body: string, heading: string): string | undefined {
  * Corps d'une issue créée avec le formulaire « Demande de capture » :
  *   ### Exercice
  *
- *   d10-calorie-counting · 🔴 Calorie Counting
- * Renvoie l'identifiant avant le premier « · », ou undefined si l'issue est mal formée.
+ *   7 décembre - Bug Bounty
+ * Renvoie l'identifiant de l'exercice correspondant, ou undefined si l'issue est mal formée.
  */
-export function parseExerciseId(body: string | null | undefined): string | undefined {
-  const value = section(body ?? '', FIELD_EXERCISE);
-  const id = value?.split('·')[0]?.trim();
-  return id && /^d\d{2}-[a-z0-9-]+$/.test(id) ? id : undefined;
+export function parseExerciseId(body: string | null | undefined, exercises: Exercise[]): string | undefined {
+  const value = section(body ?? '', FIELD_EXERCISE)?.split(/\r?\n/)[0]?.trim();
+  if (!value) return undefined;
+  return exercises.find((e) => optionLabel(e) === value)?.id;
 }
+
+/** Valeur brute du champ Exercice (pour les messages d'avertissement). */
+export const rawExercise = (body: string | null | undefined) => section(body ?? '', FIELD_EXERCISE)?.split(/\r?\n/)[0]?.trim();
