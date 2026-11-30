@@ -1,10 +1,10 @@
 [
   { "login": "tlombardot", "team": "Hellfire Club", "active": true },
-  { "login": "Luisa-hub12", "team": "Scoops Ahoy", "active": true },
-  { "login": "AxelGerard28", "team": "Hawkins AV Club", "active": true },
   { "login": "croussey10", "team": "Hellfire Club", "active": true },
-  { "login": "Bat004", "team": "Scoops Ahoy", "active": true },
-  { "login": "IlaySelinn", "team": "Hawkins AV Club", "active": true },
   { "login": "kamelotc", "team": "Hellfire Club", "active": true },
-  { "login": "Myro-Off", "team": "Scoops Ahoy", "active": true }
+  { "login": "IlaySelinn", "team": "Hellfire Club", "active": true },
+  { "login": "Luisa-hub12", "team": "Demogorgons", "active": true },
+  { "login": "AxelGerard28", "team": "Demogorgons", "active": true },
+  { "login": "Bat004", "team": "Demogorgons", "active": true },
+  { "login": "Myro-Off", "team": "Demogorgons", "active": true }
 ]
