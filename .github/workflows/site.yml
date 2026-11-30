@@ -58,6 +58,7 @@ jobs:
   # Job séparé (modèle officiel GitHub Pages) : l'artefact a le temps d'être visible avant le déploiement.
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
       group: ligue-deploy
