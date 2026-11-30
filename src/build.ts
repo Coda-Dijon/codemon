@@ -5,7 +5,7 @@ import { loadReferenceData } from './data.ts';
 import { fetchCaptureIssues } from './github.ts';
 import { classifyIssues, computeLeague, currentDay, progressOf } from './league.ts';
 import { pad } from './parse/contenu.ts';
-import { page } from './render/layout.ts';
+import { page, type PageOptions } from './render/layout.ts';
 import { arenaPage, arenasIndexPage, codedexPage, flashcardsPage, leaguePage, notFoundPage, type SiteContext } from './render/pages.ts';
 
 const OUT = 'dist';
@@ -33,22 +33,27 @@ const ctx: SiteContext = {
 };
 const now = Date.now();
 const daysToChristmas = Math.max(0, Math.ceil((Date.UTC(data.year, 11, 25) - now) / 86_400_000));
-const common = { daysToChristmas };
 const worldOf = (day: number) => data.days.find((d) => d.day === day)?.world;
+const PITCH = "10 journées d'entraînement au code sans IA. Chaque exercice validé par le formateur fait capturer et évoluer une créature.";
+
+/** Écrit une page : « day/10/ » → dist/day/10/index.html (le chemin sert aussi aux balises de partage). */
+function html(path: string, options: Omit<PageOptions, 'path' | 'daysToChristmas'>) {
+  write(path.endsWith('.html') ? path : `${path}index.html`, page({ ...options, path, daysToChristmas }));
+}
 
 rmSync(OUT, { recursive: true, force: true });
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, '.nojekyll'), '');
 
-write('index.html', page({ ...common, title: 'Ligue', description: 'Classement de la ligue des elfes', nav: 'ligue', world: worldOf(ctx.focusDay), body: leaguePage(ctx) }));
-write('404.html', page({ ...common, title: 'Perdu', description: 'Page introuvable', nav: 'none', world: 'upside', body: notFoundPage() }));
-write('day/index.html', page({ ...common, title: 'Arènes', description: 'Les 10 arènes de Codémon', nav: 'arene', body: arenasIndexPage(ctx) }));
+html('', { title: 'Ligue', description: `La ligue des elfes : ${PITCH}`, nav: 'ligue', world: worldOf(ctx.focusDay), body: leaguePage(ctx) });
+html('404.html', { title: 'Perdu', description: 'Page introuvable', nav: 'none', world: 'upside', body: notFoundPage() });
+html('day/', { title: 'Arènes', description: `Les 10 arènes de Codémon. ${PITCH}`, nav: 'arene', body: arenasIndexPage(ctx) });
 
 for (const day of data.days) {
   const deck = data.decks.find((d) => d.day === day.day);
-  write(`day/${pad(day.day)}/index.html`, page({ ...common, title: `Arène ${day.day}`, description: day.title, nav: 'arene', world: day.world, body: arenaPage(ctx, day, deck) }));
+  html(`day/${pad(day.day)}/`, { title: `Arène ${day.day}`, description: `${day.day} décembre · ${day.title}. Capture ${day.creature.names[0]} et fais-le évoluer, sans IA.`, nav: 'arene', world: day.world, body: arenaPage(ctx, day, deck) });
   if (deck)
-    write(`day/${pad(day.day)}/flashcards/index.html`, page({ ...common, title: `Flashcards · jour ${day.day}`, description: `Réviser : ${deck.title}`, nav: 'arene', world: day.world, scripts: ['flashcards.js'], body: flashcardsPage(ctx, day, deck) }));
+    html(`day/${pad(day.day)}/flashcards/`, { title: `Flashcards · jour ${day.day}`, description: `${deck.cards.length} flashcards pour réviser : ${deck.title}.`, nav: 'arene', world: day.world, scripts: ['flashcards.js'], body: flashcardsPage(ctx, day, deck) });
 }
 
 const progressByPlayer: Record<string, ReturnType<typeof progressOf>> = {};
@@ -57,7 +62,7 @@ for (const standing of league.players) {
   const progress = progressOf(login, captures, requests, data.exercises, data.days, today);
   progressByPlayer[login] = progress;
   const mine = requests.filter((r) => r.login === login && !captures.some((c) => c.login === login && c.exerciseId === r.exerciseId));
-  write(`player/${login}/index.html`, page({ ...common, title: `Codédex de ${standing.login}`, description: `Collection et progression de ${standing.login}`, nav: 'codedex', player: login, body: codedexPage(ctx, standing, progress, mine) }));
+  html(`player/${login}/`, { title: `Codédex de ${standing.login}`, description: `Collection et progression de ${standing.login} dans la ligue des elfes.`, nav: 'codedex', player: login, body: codedexPage(ctx, standing, progress, mine) });
 }
 
 // Données publiques uniquement : logins, équipes, compteurs, liens d'issues (jamais leur contenu).

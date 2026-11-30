@@ -5,6 +5,9 @@ export const REPO = process.env.GITHUB_REPOSITORY ?? 'Coda-Dijon/codemon';
 export const REPO_URL = `https://github.com/${REPO}`;
 /** Préfixe des URL du site : /codemon/ sur GitHub Pages, / en local (BASE_PATH=/). */
 export const BASE = process.env.BASE_PATH ?? `/${REPO.split('/')[1]}/`;
+/** URL publique du site (balises de partage : elles exigent des URL absolues). */
+export const SITE_URL = process.env.SITE_URL ?? `https://${REPO.split('/')[0]!.toLowerCase()}.github.io/${REPO.split('/')[1]}/`;
+export const SOCIAL_IMAGE = { path: 'assets/social-preview.png', width: 1280, height: 640 };
 
 export const LEVEL_EMOJI: Record<Level, string> = { green: '🟢', yellow: '🟡', red: '🔴' };
 export const LEVEL_NAME: Record<Level, string> = { green: 'Échauffement', yellow: 'Exercice du jour · Avent Coda', red: 'Pour aller plus loin' };

@@ -128,6 +128,7 @@ npm run serve:real           # construit avec les vraies données (issues lues s
 | `data/flashcards.md` | Paquets de révision |
 | `data/sprites.json` | 30 sprites 16×16 (3 formes × 10 créatures) |
 | `scripts/gen-evolution-image.ts` | Régénère l'image `docs/evolution.svg` du README |
+| `assets/social-preview.png` | Visuel de partage 1280×640 (balises Open Graph et Twitter de chaque page) |
 | `src/league.ts` | Calcul pur : XP, formes, niveaux, classement, progression, prochain objectif |
 | `src/build.ts` | Génération du site · `src/render/*` : gabarits HTML |
 | `scripts/triage.cjs` | Automatisations des issues (refus, validation, correction) |
