@@ -57,8 +57,8 @@ function arenaCard(ctx: SiteContext): string {
     </div>
   </div>
   <div class="stack" style="gap:6px">
-    <div class="row" style="justify-content:space-between;font-size:13px"><b>${captured}/${ctx.playerCount} lutins l'ont capturée</b><span class="muted" style="font-family:var(--mono)">${pct(captured, ctx.playerCount)} %</span></div>
-    <div class="bar" role="progressbar" aria-label="Lutins ayant capturé la créature" aria-valuenow="${pct(captured, ctx.playerCount)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(captured, ctx.playerCount)}%"></i></div>
+    <div class="row" style="justify-content:space-between;font-size:13px"><b>${captured}/${ctx.playerCount} elfes l'ont capturée</b><span class="muted" style="font-family:var(--mono)">${pct(captured, ctx.playerCount)} %</span></div>
+    <div class="bar" role="progressbar" aria-label="Elfes ayant capturé la créature" aria-valuenow="${pct(captured, ctx.playerCount)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(captured, ctx.playerCount)}%"></i></div>
   </div>
   <a class="btn" href="${dayUrl(day.day)}">Entrer dans l'arène →</a>
 </section>`;
@@ -91,14 +91,14 @@ export function leaguePage(ctx: SiteContext): string {
 </a></li>`,
         )
         .join('')
-    : `<li class="empty">Aucun lutin inscrit pour l'instant.</li>`;
+    : `<li class="empty">Aucun elfe inscrit pour l'instant.</li>`;
 
   const maxTeam = Math.max(1, ...teams.map((t) => t.xp));
   const byTeam = teams
     .map(
       (t) => `<li><div class="line">
   <span class="rk r${t.rank}">${t.rank}</span><span class="team-tile" aria-hidden="true">${esc(t.name.replace(/^(Les|La|Le) /, '').slice(0, 1))}</span>
-  <span class="stack" style="gap:6px;min-width:0"><span style="font-weight:700">${esc(t.name)} <span class="muted" style="font-weight:400;font-size:12px">· ${plural(t.members, 'lutin')}</span></span><span class="bar" style="height:6px" aria-hidden="true"><i style="width:${pct(t.xp, maxTeam)}%"></i></span></span>
+  <span class="stack" style="gap:6px;min-width:0"><span style="font-weight:700">${esc(t.name)} <span class="muted" style="font-weight:400;font-size:12px">· ${plural(t.members, 'elfe')}</span></span><span class="bar" style="height:6px" aria-hidden="true"><i style="width:${pct(t.xp, maxTeam)}%"></i></span></span>
   <span class="xp">${t.xp}<small> XP moy.</small></span>
 </div></li>`,
     )
@@ -268,7 +268,7 @@ export function arenaPage(ctx: SiteContext, day: Day, deck?: Deck): string {
 </section>
 <section class="panel pad stack" aria-label="Chaîne d'évolution">
   <div class="row" style="justify-content:space-around;flex-wrap:wrap">${chain}</div>
-  <div class="row" style="justify-content:space-between;font-size:13px"><b>${captured}/${ctx.playerCount} lutins ont capturé ${esc(day.creature.names[0])}</b><span class="muted">${pct(captured, ctx.playerCount)} %</span></div>
+  <div class="row" style="justify-content:space-between;font-size:13px"><b>${captured}/${ctx.playerCount} elfes ont capturé ${esc(day.creature.names[0])}</b><span class="muted">${pct(captured, ctx.playerCount)} %</span></div>
   <div class="bar" aria-hidden="true"><i style="width:${pct(captured, ctx.playerCount)}%"></i></div>
   ${deck ? `<a class="btn btn-2" href="${dayUrl(day.day)}flashcards/">🃏 Réviser les ${deck.cards.length} flashcards</a>` : ''}
 </section>

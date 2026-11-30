@@ -7,7 +7,7 @@ import { parseContenu } from '../src/parse/contenu.ts';
 import type { Issue } from '../src/types.ts';
 
 const { exercises } = parseContenu(readFileSync('contenu.md', 'utf8'));
-const players = ['lutin-alice', 'lutin-yanis', 'lutin-chloe', 'lutin-mehdi', 'lutin-ines', 'lutin-bob', 'lutin-lea', 'lutin-tom', 'inconnu42'];
+const players = ['elfe-alice', 'elfe-yanis', 'elfe-chloe', 'elfe-mehdi', 'elfe-ines', 'elfe-bob', 'elfe-lea', 'elfe-tom', 'inconnu42'];
 let seed = 42;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const issues: Issue[] = [];

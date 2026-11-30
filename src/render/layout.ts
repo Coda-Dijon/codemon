@@ -46,7 +46,7 @@ export function page(o: PageOptions): string {
   <div class="top">
     <div>
       <a class="logo glow" href="${BASE}" style="font-family:var(--anton)">Codémon</a>
-      <p class="tagline">La ligue des lutins · Promo 2026</p>
+      <p class="tagline">La ligue des elfes · Promo 2026</p>
     </div>
     ${o.daysToChristmas > 0 ? `<div class="panel countdown"><b>J-${o.daysToChristmas}</b><small>avant Noël</small></div>` : ''}
   </div>

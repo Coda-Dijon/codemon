@@ -40,7 +40,7 @@ rmSync(OUT, { recursive: true, force: true });
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, '.nojekyll'), '');
 
-write('index.html', page({ ...common, title: 'Ligue', description: 'Classement de la ligue des lutins', nav: 'ligue', world: worldOf(ctx.focusDay), body: leaguePage(ctx) }));
+write('index.html', page({ ...common, title: 'Ligue', description: 'Classement de la ligue des elfes', nav: 'ligue', world: worldOf(ctx.focusDay), body: leaguePage(ctx) }));
 write('404.html', page({ ...common, title: 'Perdu', description: 'Page introuvable', nav: 'none', world: 'upside', body: notFoundPage() }));
 write('day/index.html', page({ ...common, title: 'Arènes', description: 'Les 10 arènes de Codémon', nav: 'arene', body: arenasIndexPage(ctx) }));
 

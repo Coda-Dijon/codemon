@@ -15,8 +15,8 @@ export const XP_SHINY = 30;
 export const XP_BOSS = 100;
 
 export const TRAINER_LEVELS = [
-  { min: 0, name: 'Lutin stagiaire' },
-  { min: 100, name: 'Lutin confirmé' },
+  { min: 0, name: 'Elfe stagiaire' },
+  { min: 100, name: 'Elfe confirmé' },
   { min: 250, name: 'Chasseur de Démogorgon' },
   { min: 500, name: 'Gardien du Pôle Nord' },
 ] as const;

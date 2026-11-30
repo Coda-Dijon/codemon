@@ -2,7 +2,7 @@
   "name": "codemon",
   "version": "1.0.0",
   "private": true,
-  "description": "Codémon, la ligue des lutins : gamification des journées d'entraînement sans IA (Coda).",
+  "description": "Codémon, la ligue des elfes : gamification des journées d'entraînement sans IA (Coda).",
   "type": "module",
   "engines": {
     "node": ">=22"

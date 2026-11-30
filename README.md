@@ -1,4 +1,4 @@
-# Codémon · la ligue des lutins
+# Codémon · la ligue des elfes
 
 Site statique qui gamifie les journées d'entraînement **sans IA** (7 → 11 et 14 → 18 décembre).
 Chaque exercice validé par le formateur fait capturer ou évoluer une créature. Les flashcards servent à réviser chaque journée.
@@ -46,7 +46,7 @@ Ton Codédex, c'est ta page perso : clique sur ton login dans le classement (ens
 
 **16 h**. Elle résout *Calorie Counting* uniquement avec des pipes, comme l'impose la contrainte du jour. Le formateur valide avec ✨ : avec un 🟢, le 🟡 et un 🔴, **Unixaure** (forme 3) apparaît en version dorée.
 
-Bilan de la journée : 10 + 25 + 50 + 30 (shiny) = **115 XP**. Léa passe « Lutin confirmé ». *Le script fantôme* attend encore sa correction : une fois validé, il lui rapportera 50 XP de plus.
+Bilan de la journée : 10 + 25 + 50 + 30 (shiny) = **115 XP**. Léa passe « Elfe confirmé ». *Le script fantôme* attend encore sa correction : une fois validé, il lui rapportera 50 XP de plus.
 
 ### Les XP
 
@@ -61,7 +61,7 @@ Chaque exercice validé rapporte des XP selon sa difficulté :
 | 👑 exercice boss du Conseil des 4 (vendredis 11 et 18) | +100 |
 
 - Un exercice ne rapporte qu'**une fois**, même si tu le fais valider deux fois.
-- Les XP fixent ton **niveau** : Lutin stagiaire (0), Lutin confirmé (100), Chasseur de Démogorgon (250), Gardien du Pôle Nord (500). La barre sous ton profil indique combien il te manque pour le suivant.
+- Les XP fixent ton **niveau** : Elfe stagiaire (0), Elfe confirmé (100), Chasseur de Démogorgon (250), Gardien du Pôle Nord (500). La barre sous ton profil indique combien il te manque pour le suivant.
 - **Classement individuel** : XP décroissants. En cas d'égalité, celui qui a atteint son total en premier passe devant.
 - **Classement par équipe** : la **moyenne** des XP des membres, pour que les petites équipes ne soient pas désavantagées.
 - Les **flashcards ne rapportent pas d'XP** : seul le formateur valide une avancée. Elles servent à réviser, et tes réponses (« Je savais » / « À revoir ») restent dans ton navigateur, personne d'autre ne les voit.
@@ -115,7 +115,7 @@ Node 22, TypeScript exécuté par `tsx`, aucun framework : un script lit les don
 npm install
 npm test                     # parsers, calculs, triage
 npm run typecheck
-npm run serve                # construit avec des données factices (7 lutins, jour 14) et sert sur http://localhost:3000
+npm run serve                # construit avec des données factices (7 elfes, jour 14) et sert sur http://localhost:3000
 npm run serve:real           # construit avec les vraies données (issues lues si GITHUB_TOKEN est défini)
 ```
 

@@ -109,7 +109,7 @@ describe('parseExerciseId (corps d’issue du formulaire)', () => {
 
 ### Lien vers ton code
 
-https://github.com/lutin-alice/aoc/blob/main/day1.sh`;
+https://github.com/elfe-alice/aoc/blob/main/day1.sh`;
 
   it('retrouve l’exercice à partir de son libellé', () =>
     expect(parseExerciseId(body, contenu.exercises)).toBe('d10-day-1-calorie-counting'));

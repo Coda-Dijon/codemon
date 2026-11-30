@@ -13,13 +13,13 @@ const exercises: Exercise[] = [
 ];
 const creature = (names: [string, string, string]): Creature => ({ type: 'T', color: '#000', shiny: '#fff', names, grids: [] });
 const days = [
-  { day: 7, creature: creature(['Tikotik', 'Chronolutin', 'Horlogarde']) },
+  { day: 7, creature: creature(['Tikotik', 'Chronelfe', 'Horlogarde']) },
   { day: 8, creature: creature(['Postito', 'Exemplume', 'Mappatriarche']) },
 ];
 const players: Player[] = [
-  { login: 'lutin-alice', team: 'Les Grelots', active: true },
-  { login: 'lutin-bob', team: 'Les Flocons', active: true },
-  { login: 'lutin-carl', team: 'Les Grelots', active: false },
+  { login: 'elfe-alice', team: 'Les Grelots', active: true },
+  { login: 'elfe-bob', team: 'Les Flocons', active: true },
+  { login: 'elfe-carl', team: 'Les Grelots', active: false },
 ];
 
 let n = 0;
@@ -43,25 +43,25 @@ describe('formes de créature', () => {
 
 describe('niveaux de dresseur', () => {
   it.each([
-    [0, 'Lutin stagiaire'], [99, 'Lutin stagiaire'], [100, 'Lutin confirmé'], [250, 'Chasseur de Démogorgon'], [500, 'Gardien du Pôle Nord'],
+    [0, 'Elfe stagiaire'], [99, 'Elfe stagiaire'], [100, 'Elfe confirmé'], [250, 'Chasseur de Démogorgon'], [500, 'Gardien du Pôle Nord'],
   ])('%i XP → %s', (xp, name) => expect(trainerLevel(xp).name).toBe(name));
 });
 
 describe('computeLeague', () => {
-  it('US-11 : 2 🟢 + 1 🟡 = 45 XP, Lutin stagiaire, prochain palier 100', () => {
-    const league = computeLeague([cap('lutin-alice', 'd07-g1'), cap('lutin-alice', 'd07-g2'), cap('lutin-alice', 'd07-y1')], exercises, days, players);
-    const alice = league.players.find((p) => p.login === 'lutin-alice')!;
+  it('US-11 : 2 🟢 + 1 🟡 = 45 XP, Elfe stagiaire, prochain palier 100', () => {
+    const league = computeLeague([cap('elfe-alice', 'd07-g1'), cap('elfe-alice', 'd07-g2'), cap('elfe-alice', 'd07-y1')], exercises, days, players);
+    const alice = league.players.find((p) => p.login === 'elfe-alice')!;
     expect(alice.xp).toBe(45);
-    expect(alice.level.name).toBe('Lutin stagiaire');
-    expect(alice.level.next).toEqual({ name: 'Lutin confirmé', min: 100 });
+    expect(alice.level.name).toBe('Elfe stagiaire');
+    expect(alice.level.next).toEqual({ name: 'Elfe confirmé', min: 100 });
   });
 
   it('shiny +30, boss +100, badges et compteur de shiny', () => {
     const league = computeLeague(
-      [cap('lutin-bob', 'd08-g1'), cap('lutin-bob', 'd08-y1', { shiny: true }), cap('lutin-bob', 'd08-r1', { boss: true })],
+      [cap('elfe-bob', 'd08-g1'), cap('elfe-bob', 'd08-y1', { shiny: true }), cap('elfe-bob', 'd08-r1', { boss: true })],
       exercises, days, players,
     );
-    const bob = league.players.find((p) => p.login === 'lutin-bob')!;
+    const bob = league.players.find((p) => p.login === 'elfe-bob')!;
     expect(bob.xp).toBe(10 + 25 + 30 + 50 + 100);
     expect(bob.stages[8]).toBe(3);
     expect(bob.shinyDays).toEqual([8]);
@@ -70,17 +70,17 @@ describe('computeLeague', () => {
 
   it('ignore les joueurs inactifs et départage les égalités par l’ancienneté du total', () => {
     const league = computeLeague(
-      [cap('lutin-bob', 'd07-g1'), cap('lutin-alice', 'd07-g2'), cap('lutin-carl', 'd07-r1')],
+      [cap('elfe-bob', 'd07-g1'), cap('elfe-alice', 'd07-g2'), cap('elfe-carl', 'd07-r1')],
       exercises, days, players,
     );
-    expect(league.players.map((p) => p.login)).toEqual(['lutin-bob', 'lutin-alice']);
+    expect(league.players.map((p) => p.login)).toEqual(['elfe-bob', 'elfe-alice']);
     expect(league.capturedBy[7]).toBe(2);
   });
 
   it('XP d’équipe = moyenne des membres actifs', () => {
-    const league = computeLeague([cap('lutin-alice', 'd07-r1')], exercises, days, [
+    const league = computeLeague([cap('elfe-alice', 'd07-r1')], exercises, days, [
       ...players,
-      { login: 'lutin-dan', team: 'Les Grelots', active: true },
+      { login: 'elfe-dan', team: 'Les Grelots', active: true },
     ]);
     expect(league.teams[0]).toMatchObject({ name: 'Les Grelots', members: 2, xp: 25 });
   });
@@ -88,17 +88,17 @@ describe('computeLeague', () => {
 
 describe('classifyIssues', () => {
   it('une issue fermée ✅ d’un joueur inscrit devient une capture', () => {
-    const { captures } = classifyIssues([issue(1, 'lutin-alice', 'd07-g1', 'closed', [LABELS.capture, LABELS.shiny])], exercises, players);
-    expect(captures).toEqual([expect.objectContaining({ login: 'lutin-alice', exerciseId: 'd07-g1', shiny: true })]);
+    const { captures } = classifyIssues([issue(1, 'elfe-alice', 'd07-g1', 'closed', [LABELS.capture, LABELS.shiny])], exercises, players);
+    expect(captures).toEqual([expect.objectContaining({ login: 'elfe-alice', exerciseId: 'd07-g1', shiny: true })]);
   });
 
   it('ignore : non inscrit, inactif, fermée sans ✅, exercice inconnu (avec avertissement)', () => {
     const { captures, requests, warnings } = classifyIssues(
       [
         issue(1, 'inconnu42', 'd07-g1', 'closed', [LABELS.capture]),
-        issue(2, 'lutin-carl', 'd07-g1', 'closed', [LABELS.capture]),
-        issue(3, 'lutin-alice', 'd07-g1', 'closed', []),
-        issue(4, 'lutin-alice', 'd99-nope', 'closed', [LABELS.capture]),
+        issue(2, 'elfe-carl', 'd07-g1', 'closed', [LABELS.capture]),
+        issue(3, 'elfe-alice', 'd07-g1', 'closed', []),
+        issue(4, 'elfe-alice', 'd99-nope', 'closed', [LABELS.capture]),
       ],
       exercises, players,
     );
@@ -110,8 +110,8 @@ describe('classifyIssues', () => {
   it('une paire (joueur, exercice) validée deux fois ne compte qu’une fois, shiny cumulé', () => {
     const { captures } = classifyIssues(
       [
-        issue(1, 'lutin-alice', 'd07-g1', 'closed', [LABELS.capture], '2026-12-07T09:00:00Z'),
-        issue(2, 'Lutin-Alice', 'd07-g1', 'closed', [LABELS.capture, LABELS.shiny], '2026-12-07T11:00:00Z'),
+        issue(1, 'elfe-alice', 'd07-g1', 'closed', [LABELS.capture], '2026-12-07T09:00:00Z'),
+        issue(2, 'Elfe-Alice', 'd07-g1', 'closed', [LABELS.capture, LABELS.shiny], '2026-12-07T11:00:00Z'),
       ],
       exercises, players,
     );
@@ -121,7 +121,7 @@ describe('classifyIssues', () => {
 
   it('les issues ouvertes deviennent des demandes en attente ou à revoir', () => {
     const { requests } = classifyIssues(
-      [issue(1, 'lutin-alice', 'd07-g1', 'open', [LABELS.pending]), issue(2, 'lutin-alice', 'd07-y1', 'open', [LABELS.toReview])],
+      [issue(1, 'elfe-alice', 'd07-g1', 'open', [LABELS.pending]), issue(2, 'elfe-alice', 'd07-y1', 'open', [LABELS.toReview])],
       exercises, players,
     );
     expect(requests.map((r) => r.status)).toEqual(['pending', 'to-review']);
@@ -132,14 +132,14 @@ describe('progressOf', () => {
   it('US-15 : un statut par exercice, la capture l’emporte sur la demande ouverte', () => {
     const { captures, requests } = classifyIssues(
       [
-        issue(1, 'lutin-bob', 'd07-g1', 'closed', [LABELS.capture]),
-        issue(2, 'lutin-bob', 'd07-g1', 'open', [LABELS.pending]),
-        issue(3, 'lutin-bob', 'd07-y1', 'open', [LABELS.pending]),
-        issue(4, 'lutin-bob', 'd07-r2', 'open', [LABELS.toReview]),
+        issue(1, 'elfe-bob', 'd07-g1', 'closed', [LABELS.capture]),
+        issue(2, 'elfe-bob', 'd07-g1', 'open', [LABELS.pending]),
+        issue(3, 'elfe-bob', 'd07-y1', 'open', [LABELS.pending]),
+        issue(4, 'elfe-bob', 'd07-r2', 'open', [LABELS.toReview]),
       ],
       exercises, players,
     );
-    const day7 = progressOf('lutin-bob', captures, requests, exercises, days, 7).days[0]!;
+    const day7 = progressOf('elfe-bob', captures, requests, exercises, days, 7).days[0]!;
     expect(Object.fromEntries(day7.exercises.map((e) => [e.id, e.status]))).toEqual({
       'd07-g1': 'validated', 'd07-g2': 'todo', 'd07-y1': 'pending', 'd07-r1': 'todo', 'd07-r2': 'to-review',
     });
@@ -147,28 +147,28 @@ describe('progressOf', () => {
   });
 
   it('US-16 : forme 1 → valider le chapitre du jour', () => {
-    const { nextGoal } = progressOf('lutin-bob', [cap('lutin-bob', 'd07-g1')], [], exercises, days, 7);
-    expect(nextGoal).toMatchObject({ day: 7, text: 'Valide le chapitre du jour 🟡 pour faire évoluer Tikotik en Chronolutin' });
+    const { nextGoal } = progressOf('elfe-bob', [cap('elfe-bob', 'd07-g1')], [], exercises, days, 7);
+    expect(nextGoal).toMatchObject({ day: 7, text: 'Valide le chapitre du jour 🟡 pour faire évoluer Tikotik en Chronelfe' });
     expect(nextGoal!.exercise!.id).toBe('d07-y1');
   });
 
   it('US-16 : forme 2 → il manque les couleurs non validées', () => {
-    const onlyYellow = progressOf('lutin-bob', [cap('lutin-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
-    expect(onlyYellow.text).toBe('Encore un exercice 🟢 et un exercice 🔴 pour faire évoluer Chronolutin en Horlogarde');
+    const onlyYellow = progressOf('elfe-bob', [cap('elfe-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
+    expect(onlyYellow.text).toBe('Encore un exercice 🟢 et un exercice 🔴 pour faire évoluer Chronelfe en Horlogarde');
     expect(onlyYellow.exercise!.id).toBe('d07-r1');
-    const greenAndYellow = progressOf('lutin-bob', [cap('lutin-bob', 'd07-g1'), cap('lutin-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
-    expect(greenAndYellow.text).toBe('Encore un exercice 🔴 pour faire évoluer Chronolutin en Horlogarde');
+    const greenAndYellow = progressOf('elfe-bob', [cap('elfe-bob', 'd07-g1'), cap('elfe-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
+    expect(greenAndYellow.text).toBe('Encore un exercice 🔴 pour faire évoluer Chronelfe en Horlogarde');
   });
 
   it('sans capture : capturer la créature avec un 🟢', () => {
-    const { nextGoal } = progressOf('lutin-bob', [], [], exercises, days, 8);
+    const { nextGoal } = progressOf('elfe-bob', [], [], exercises, days, 8);
     expect(nextGoal).toMatchObject({ day: 8, text: expect.stringContaining('Capture Postito') });
     expect(nextGoal!.exercise!.id).toBe('d08-g1');
   });
 
   it('journée terminée : se rabat sur la journée ouverte la moins avancée', () => {
-    const done = ['d08-g1', 'd08-y1', 'd08-r1'].map((id) => cap('lutin-bob', id));
-    expect(progressOf('lutin-bob', done, [], exercises, days, 8).nextGoal!.day).toBe(7);
+    const done = ['d08-g1', 'd08-y1', 'd08-r1'].map((id) => cap('elfe-bob', id));
+    expect(progressOf('elfe-bob', done, [], exercises, days, 8).nextGoal!.day).toBe(7);
   });
 
   it('jour courant : aujourd’hui, sinon le prochain, sinon le dernier', () => {

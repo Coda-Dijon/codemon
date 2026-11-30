@@ -38,18 +38,18 @@ describe('triage.cjs', () => {
   });
 
   it('US-02 : un arbitre pose ✅ → commentaire, retrait de ⏳, fermeture', async () => {
-    const calls = await run('issues', { action: 'labeled', label: { name: '✅ capture' }, issue: issue('lutin-a', ['⏳ en attente', '✅ capture']), sender: { login: 'prof' } });
+    const calls = await run('issues', { action: 'labeled', label: { name: '✅ capture' }, issue: issue('elfe-a', ['⏳ en attente', '✅ capture']), sender: { login: 'prof' } });
     expect(calls).toEqual(['remove:⏳ en attente', 'remove:🔁 à revoir', 'comment:🎉', 'close:completed']);
   });
 
   it('US-05 : un non-arbitre ne peut pas valider', async () => {
-    const calls = await run('issues', { action: 'labeled', label: { name: '✅ capture' }, issue: issue('lutin-a'), sender: { login: 'lutin-a' } }, 'read');
+    const calls = await run('issues', { action: 'labeled', label: { name: '✅ capture' }, issue: issue('elfe-a'), sender: { login: 'elfe-a' } }, 'read');
     expect(calls).toEqual(['remove:✅ capture', 'comment:⛔']);
   });
 
   it('US-03 : « corrigé » de l’auteur repasse la demande en attente', async () => {
     const calls = await run('issue_comment', {
-      action: 'created', issue: issue('lutin-a', ['🔁 à revoir']), comment: { user: { login: 'lutin-a' }, body: 'Corrigé !' }, sender: { login: 'lutin-a' },
+      action: 'created', issue: issue('elfe-a', ['🔁 à revoir']), comment: { user: { login: 'elfe-a' }, body: 'Corrigé !' }, sender: { login: 'elfe-a' },
     });
     expect(calls).toEqual(['remove:🔁 à revoir', 'add:⏳ en attente']);
   });

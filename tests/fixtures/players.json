@@ -1,10 +1,10 @@
 [
-  { "login": "lutin-alice", "team": "Les Grelots", "active": true },
-  { "login": "lutin-yanis", "team": "Les Rennes", "active": true },
-  { "login": "lutin-chloe", "team": "Les Flocons", "active": true },
-  { "login": "lutin-mehdi", "team": "Les Sucres d'orge", "active": true },
-  { "login": "lutin-ines", "team": "Les Grelots", "active": true },
-  { "login": "lutin-bob", "team": "Les Flocons", "active": true },
-  { "login": "lutin-lea", "team": "Les Rennes", "active": true },
-  { "login": "lutin-tom", "team": "Les Sucres d'orge", "active": false }
+  { "login": "elfe-alice", "team": "Les Grelots", "active": true },
+  { "login": "elfe-yanis", "team": "Les Rennes", "active": true },
+  { "login": "elfe-chloe", "team": "Les Flocons", "active": true },
+  { "login": "elfe-mehdi", "team": "Les Sucres d'orge", "active": true },
+  { "login": "elfe-ines", "team": "Les Grelots", "active": true },
+  { "login": "elfe-bob", "team": "Les Flocons", "active": true },
+  { "login": "elfe-lea", "team": "Les Rennes", "active": true },
+  { "login": "elfe-tom", "team": "Les Sucres d'orge", "active": false }
 ]
