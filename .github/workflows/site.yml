@@ -30,21 +30,16 @@ jobs:
             const triage = require('./scripts/triage.cjs');
             await triage({ github, context, core });
 
-  deploy:
+  build:
     needs: triage
     if: ${{ !cancelled() && needs.triage.result != 'failure' && !(github.event_name == 'issue_comment' && github.event.issue.pull_request) }}
     runs-on: ubuntu-latest
     concurrency:
-      group: ligue-deploy
+      group: ligue-build
       cancel-in-progress: true
     permissions:
       contents: read
       issues: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,5 +54,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  # Job séparé (modèle officiel GitHub Pages) : l'artefact a le temps d'être visible avant le déploiement.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ligue-deploy
+      cancel-in-progress: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
