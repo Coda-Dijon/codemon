@@ -70,13 +70,15 @@ export function classifyIssues(issues: Issue[], exercises: Exercise[], players: 
   return { captures: [...byPair.values()], requests, warnings };
 }
 
-/** Forme de la créature d'un jour : 0 rien, 1 un exercice, 2 tous les 🟡, 3 forme 2 + un 🔴. */
+/**
+ * Forme de la créature d'un jour :
+ *   0 rien · 1 un exercice, n'importe lequel · 2 le 🟡 (chapitre du calendrier) · 3 un 🟢, le 🟡 et un 🔴.
+ */
 export function stageOf(dayExercises: Exercise[], validated: Set<string>): 0 | 1 | 2 | 3 {
-  const done = dayExercises.filter((e) => validated.has(e.id));
-  if (done.length === 0) return 0;
-  const yellows = dayExercises.filter((e) => e.level === 'yellow');
-  if (!yellows.every((e) => validated.has(e.id))) return 1;
-  return done.some((e) => e.level === 'red') ? 3 : 2;
+  const done = new Set(dayExercises.filter((e) => validated.has(e.id)).map((e) => e.level));
+  if (done.size === 0) return 0;
+  if (!done.has('yellow')) return 1;
+  return done.has('green') && done.has('red') ? 3 : 2;
 }
 
 export function xpOf(captures: Capture[], exercises: Exercise[]): number {
@@ -240,13 +242,18 @@ function nextGoalOf(progress: DayProgress[], days: Pick<Day, 'day' | 'creature'>
     return { day: target.day, text: `Capture ${names[0]} : valide un premier exercice du jour ${target.day}`, exercise };
   }
   if (target.stage === 1) {
-    const missing = target.exercises.filter((e) => e.level === 'yellow' && e.status !== 'validated').length;
-    const s = missing > 1 ? 's' : '';
     return {
       day: target.day,
-      text: `Encore ${missing} exercice${s} 🟡 pour faire évoluer ${names[0]} en ${names[1]}`,
+      text: `Valide le chapitre du jour 🟡 pour faire évoluer ${names[0]} en ${names[1]}`,
       exercise: pick('yellow'),
     };
   }
-  return { day: target.day, text: `Un exercice 🔴 pour faire évoluer ${names[1]} en ${names[2]}`, exercise: pick('red') };
+  const has = (level: Level) => target.exercises.some((e) => e.level === level && e.status === 'validated');
+  const missing = (['green', 'red'] as const).filter((l) => !has(l));
+  const what = missing.map((l) => (l === 'green' ? 'un exercice 🟢' : 'un exercice 🔴')).join(' et ');
+  return {
+    day: target.day,
+    text: `Encore ${what} pour faire évoluer ${names[1]} en ${names[2]}`,
+    exercise: pick(missing.includes('red') ? 'red' : 'green'),
+  };
 }

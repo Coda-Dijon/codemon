@@ -8,7 +8,7 @@ const ex = (id: string, day: number, level: Exercise['level']): Exercise => ({
 });
 
 const exercises: Exercise[] = [
-  ex('d07-g1', 7, 'green'), ex('d07-g2', 7, 'green'), ex('d07-y1', 7, 'yellow'), ex('d07-y2', 7, 'yellow'), ex('d07-r1', 7, 'red'),
+  ex('d07-g1', 7, 'green'), ex('d07-g2', 7, 'green'), ex('d07-y1', 7, 'yellow'), ex('d07-r1', 7, 'red'), ex('d07-r2', 7, 'red'),
   ex('d08-g1', 8, 'green'), ex('d08-y1', 8, 'yellow'), ex('d08-r1', 8, 'red'),
 ];
 const creature = (names: [string, string, string]): Creature => ({ type: 'T', color: '#000', shiny: '#fff', names, grids: [] });
@@ -35,9 +35,10 @@ describe('formes de créature', () => {
   const day7 = exercises.filter((e) => e.day === 7);
   it('0 sans capture', () => expect(stageOf(day7, new Set())).toBe(0));
   it('1 avec un exercice', () => expect(stageOf(day7, new Set(['d07-g1']))).toBe(1));
-  it('1 avec un 🔴 mais pas tous les 🟡', () => expect(stageOf(day7, new Set(['d07-r1', 'd07-y1']))).toBe(1));
-  it('2 avec tous les 🟡', () => expect(stageOf(day7, new Set(['d07-y1', 'd07-y2']))).toBe(2));
-  it('3 avec tous les 🟡 et un 🔴', () => expect(stageOf(day7, new Set(['d07-y1', 'd07-y2', 'd07-r1']))).toBe(3));
+  it('1 avec un 🟢 et un 🔴 mais sans le 🟡 du jour', () => expect(stageOf(day7, new Set(['d07-g1', 'd07-r1']))).toBe(1));
+  it('2 avec le 🟡 du jour', () => expect(stageOf(day7, new Set(['d07-y1']))).toBe(2));
+  it('2 avec le 🟡 et un 🔴 mais sans 🟢', () => expect(stageOf(day7, new Set(['d07-y1', 'd07-r1']))).toBe(2));
+  it('3 avec un exercice de chaque couleur', () => expect(stageOf(day7, new Set(['d07-g1', 'd07-y1', 'd07-r2']))).toBe(3));
 });
 
 describe('niveaux de dresseur', () => {
@@ -57,11 +58,11 @@ describe('computeLeague', () => {
 
   it('shiny +30, boss +100, badges et compteur de shiny', () => {
     const league = computeLeague(
-      [cap('lutin-bob', 'd08-y1', { shiny: true }), cap('lutin-bob', 'd08-r1', { boss: true })],
+      [cap('lutin-bob', 'd08-g1'), cap('lutin-bob', 'd08-y1', { shiny: true }), cap('lutin-bob', 'd08-r1', { boss: true })],
       exercises, days, players,
     );
     const bob = league.players.find((p) => p.login === 'lutin-bob')!;
-    expect(bob.xp).toBe(25 + 30 + 50 + 100);
+    expect(bob.xp).toBe(10 + 25 + 30 + 50 + 100);
     expect(bob.stages[8]).toBe(3);
     expect(bob.shinyDays).toEqual([8]);
     expect(bob.badges).toBe(1);
@@ -134,21 +135,29 @@ describe('progressOf', () => {
         issue(1, 'lutin-bob', 'd07-g1', 'closed', [LABELS.capture]),
         issue(2, 'lutin-bob', 'd07-g1', 'open', [LABELS.pending]),
         issue(3, 'lutin-bob', 'd07-y1', 'open', [LABELS.pending]),
-        issue(4, 'lutin-bob', 'd07-y2', 'open', [LABELS.toReview]),
+        issue(4, 'lutin-bob', 'd07-r2', 'open', [LABELS.toReview]),
       ],
       exercises, players,
     );
     const day7 = progressOf('lutin-bob', captures, requests, exercises, days, 7).days[0]!;
     expect(Object.fromEntries(day7.exercises.map((e) => [e.id, e.status]))).toEqual({
-      'd07-g1': 'validated', 'd07-g2': 'todo', 'd07-y1': 'pending', 'd07-y2': 'to-review', 'd07-r1': 'todo',
+      'd07-g1': 'validated', 'd07-g2': 'todo', 'd07-y1': 'pending', 'd07-r1': 'todo', 'd07-r2': 'to-review',
     });
     expect(day7).toMatchObject({ stage: 1, validated: 1, total: 5 });
   });
 
-  it('US-16 : prochain objectif pour faire évoluer la créature du jour', () => {
-    const { nextGoal } = progressOf('lutin-bob', [cap('lutin-bob', 'd07-g1'), cap('lutin-bob', 'd07-y1')], [], exercises, days, 7);
-    expect(nextGoal).toMatchObject({ day: 7, text: 'Encore 1 exercice 🟡 pour faire évoluer Tikotik en Chronolutin' });
-    expect(nextGoal!.exercise!.id).toBe('d07-y2');
+  it('US-16 : forme 1 → valider le chapitre du jour', () => {
+    const { nextGoal } = progressOf('lutin-bob', [cap('lutin-bob', 'd07-g1')], [], exercises, days, 7);
+    expect(nextGoal).toMatchObject({ day: 7, text: 'Valide le chapitre du jour 🟡 pour faire évoluer Tikotik en Chronolutin' });
+    expect(nextGoal!.exercise!.id).toBe('d07-y1');
+  });
+
+  it('US-16 : forme 2 → il manque les couleurs non validées', () => {
+    const onlyYellow = progressOf('lutin-bob', [cap('lutin-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
+    expect(onlyYellow.text).toBe('Encore un exercice 🟢 et un exercice 🔴 pour faire évoluer Chronolutin en Horlogarde');
+    expect(onlyYellow.exercise!.id).toBe('d07-r1');
+    const greenAndYellow = progressOf('lutin-bob', [cap('lutin-bob', 'd07-g1'), cap('lutin-bob', 'd07-y1')], [], exercises, days, 7).nextGoal!;
+    expect(greenAndYellow.text).toBe('Encore un exercice 🔴 pour faire évoluer Chronolutin en Horlogarde');
   });
 
   it('sans capture : capturer la créature avec un 🟢', () => {

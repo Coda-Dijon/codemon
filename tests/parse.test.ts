@@ -33,6 +33,14 @@ describe('parseContenu (vrai contenu.md)', () => {
     }
   });
 
+  it('le seul 🟡 de chaque journée est le chapitre du jour du calendrier de l’Avent Coda', () => {
+    for (const day of DAYS) {
+      const yellows = contenu.exercises.filter((e) => e.day === day && e.level === 'yellow');
+      expect(yellows, `jour ${day}`).toHaveLength(1);
+      expect(yellows[0]).toMatchObject({ source: 'Avent 26', url: `https://codadvent.fr/?day=${String(day).padStart(2, '0')}` });
+    }
+  });
+
   it('extrait source, icône, titre et lien', () => {
     const e = contenu.exercises.find((x) => x.id === 'd07-time-conversion')!;
     expect(e).toMatchObject({ day: 7, level: 'green', source: 'HackerRank', sourceIcon: '🏆', title: 'Time Conversion' });

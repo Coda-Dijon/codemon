@@ -9,7 +9,7 @@ Chaque exercice validé par le formateur fait capturer ou évoluer une créature
 
 ## 🧝 Pour les étudiant·es
 
-1. Ouvre l'**arène du jour** sur le site, choisis un exercice (🟢 → 🟡 → 🔴) et résous-le **sans IA**.
+1. Ouvre l'**arène du jour** sur le site et résous un exercice **sans IA**. Chaque journée suit la même progression : 🟢 échauffement → 🟡 **le chapitre du jour du [calendrier de l'Avent Coda](https://codadvent.fr/)**, le cœur de la journée → 🔴 pour aller plus loin.
 2. Clique sur **« Capturer »** à côté de l'exercice : un formulaire GitHub s'ouvre, avec l'exercice déjà choisi (par exemple « 10 décembre - Calorie Counting »). Ajoute le lien vers ton code et envoie.
 3. Ta demande passe en **⏳ en attente**. Le formateur :
    - pose **✅** : capture validée, ta créature apparaît dans ton Codédex en quelques minutes ;
@@ -22,29 +22,31 @@ Chaque journée a sa créature. Elle grandit au fil des exercices validés **ce 
 | Forme | Comment l'obtenir |
 |---|---|
 | Forme 1 (capture) | **un** exercice validé dans la journée, n'importe lequel |
-| Forme 2 (évolution) | **tous** les exercices 🟡 de la journée |
-| Forme 3 (finale) | la forme 2 **et** au moins **un** exercice 🔴 |
+| Forme 2 (évolution) | le 🟡 : le **chapitre du jour** du calendrier de l'Avent Coda |
+| Forme 3 (finale) | **un exercice de chaque couleur** : un 🟢, le 🟡 et un 🔴 |
 
-<p align="center"><img src="docs/evolution.svg" width="900" alt="Évolution de la créature du 10 décembre : Grepou (forme 1, un exercice validé), puis Pipelin (forme 2, les deux exercices jaunes validés), puis Unixaure (forme 3, un exercice rouge en plus), et la version shiny dorée d'Unixaure quand la contrainte du jour est respectée."></p>
+Pas besoin de tout faire : trois exercices bien choisis suffisent pour la forme finale.
+
+<p align="center"><img src="docs/evolution.svg" width="900" alt="Évolution de la créature du 10 décembre : Grepou (forme 1, un exercice validé), puis Pipelin (forme 2, le chapitre du jour du calendrier validé), puis Unixaure (forme 3, un exercice de chaque couleur : vert, jaune et rouge), et la version shiny dorée d'Unixaure quand la contrainte du jour est respectée."></p>
 
 Une créature en forme 2 ou 3 te donne aussi le **badge d'arène** de la journée (les petits hexagones colorés du classement).
 
 ### Ton Codédex, sur un exemple
 
-Ton Codédex, c'est ta page perso : clique sur ton login dans le classement (ensuite, le lien « Mon Codédex » apparaît dans le menu). Suivons Léa le **10 décembre**, journée « ligne de commande ». La créature du jour est **Grepou**, qui évolue en **Pipelin** puis en **Unixaure**. Les exercices sont : 🟢 *Text Processing*, 🟡 *cron* et 🟡 *Le script fantôme*, 🔴 *Calorie Counting* et 🔴 *Logistique Elfique*.
+Ton Codédex, c'est ta page perso : clique sur ton login dans le classement (ensuite, le lien « Mon Codédex » apparaît dans le menu). Suivons Léa le **10 décembre**, journée « ligne de commande ». La créature du jour est **Grepou**, qui évolue en **Pipelin** puis en **Unixaure**. Les exercices sont : 🟢 *Text Processing*, 🟡 *Unix command* (le chapitre 10 du calendrier de l'Avent), puis quatre 🔴 : *cron*, *Le script fantôme*, *Calorie Counting* et *Logistique Elfique*.
 
-**10 h**. Léa a fait valider *Text Processing*, envoyé *cron*, et le formateur lui a renvoyé *Le script fantôme*. Son Codédex affiche, de haut en bas :
+**10 h**. Léa a fait valider *Text Processing*, envoyé le chapitre du jour, et le formateur lui a renvoyé *Le script fantôme*. Son Codédex affiche, de haut en bas :
 
 - **Mes demandes** : « 🔁 1 demande à revoir » (lien vers l'issue pour lire le retour) et « ⏳ 1 en attente de validation » ;
-- **Prochain objectif** : « Encore 2 exercices 🟡 pour faire évoluer Grepou en Pipelin », avec un bouton qui ouvre directement l'exercice ;
+- **Prochain objectif** : « Valide le chapitre du jour 🟡 pour faire évoluer Grepou en Pipelin », avec un bouton qui ouvre directement l'exercice ;
 - **Collection** : Grepou est capturé (forme 1, une pastille sur trois). Les journées pas encore jouées affichent une silhouette « ??? » ;
-- **Progression**, jour 10, « 1/5 » : ✅ Validé · ⏳ En attente · 🔁 À revoir · ⬜ À faire · ⬜ À faire. Chaque ⬜ a un bouton « Demander une capture ».
+- **Progression**, jour 10, « 1/6 » : *Text Processing* ✅ Validé · *Unix command* ⏳ En attente · *cron* ⬜ À faire · *Le script fantôme* 🔁 À revoir · les deux derniers ⬜ À faire. Chaque ⬜ a un bouton « Demander une capture ».
 
-**14 h**. Léa a corrigé *Le script fantôme* et le formateur a validé ses deux 🟡 : Grepou devient **Pipelin** (forme 2) et elle gagne le badge d'arène du 10.
+**14 h**. Le formateur valide le chapitre du jour : Grepou devient **Pipelin** (forme 2) et Léa gagne le badge d'arène du 10. Son prochain objectif devient « Encore un exercice 🔴 pour faire évoluer Pipelin en Unixaure ».
 
-**16 h**. Elle résout *Calorie Counting* uniquement avec des pipes, comme l'impose la contrainte du jour. Le formateur valide avec ✨ : **Unixaure** (forme 3) apparaît en version dorée.
+**16 h**. Elle résout *Calorie Counting* uniquement avec des pipes, comme l'impose la contrainte du jour. Le formateur valide avec ✨ : avec un 🟢, le 🟡 et un 🔴, **Unixaure** (forme 3) apparaît en version dorée.
 
-Bilan de la journée : 10 + 25 + 25 + 50 + 30 (shiny) = **140 XP**. Léa passe « Lutin confirmé ».
+Bilan de la journée : 10 + 25 + 50 + 30 (shiny) = **115 XP**. Léa passe « Lutin confirmé ». *Le script fantôme* attend encore sa correction : une fois validé, il lui rapportera 50 XP de plus.
 
 ### Les XP
 
@@ -53,7 +55,7 @@ Chaque exercice validé rapporte des XP selon sa difficulté :
 | Exercice validé | XP |
 |---|---|
 | 🟢 échauffement | 10 |
-| 🟡 cœur de la journée | 25 |
+| 🟡 chapitre du jour du calendrier de l'Avent | 25 |
 | 🔴 pour aller plus loin | 50 |
 | ✨ bonus shiny (voir plus bas) | +30 |
 | 👑 exercice boss du Conseil des 4 (vendredis 11 et 18) | +100 |
@@ -125,6 +127,7 @@ npm run serve:real           # construit avec les vraies données (issues lues s
 | `data/players.json` · `data/days.json` | Joueurs · icône et monde de chaque journée |
 | `data/flashcards.md` | Paquets de révision |
 | `data/sprites.json` | 30 sprites 16×16 (3 formes × 10 créatures) |
+| `scripts/gen-evolution-image.ts` | Régénère l'image `docs/evolution.svg` du README |
 | `src/league.ts` | Calcul pur : XP, formes, niveaux, classement, progression, prochain objectif |
 | `src/build.ts` | Génération du site · `src/render/*` : gabarits HTML |
 | `scripts/triage.cjs` | Automatisations des issues (refus, validation, correction) |

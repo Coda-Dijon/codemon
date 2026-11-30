@@ -7,7 +7,7 @@ export const REPO_URL = `https://github.com/${REPO}`;
 export const BASE = process.env.BASE_PATH ?? `/${REPO.split('/')[1]}/`;
 
 export const LEVEL_EMOJI: Record<Level, string> = { green: '🟢', yellow: '🟡', red: '🔴' };
-export const LEVEL_NAME: Record<Level, string> = { green: 'Échauffement', yellow: 'Cœur de la journée', red: 'Pour aller plus loin' };
+export const LEVEL_NAME: Record<Level, string> = { green: 'Échauffement', yellow: 'Exercice du jour · Avent Coda', red: 'Pour aller plus loin' };
 
 /** Titre sans le préfixe « Chapitre 0 : », « Day 4 : » ou « Jour 11 : ». */
 export const shortTitle = (title: string) => title.replace(/^(Chapitre|Day|Jour)\s+\d+\s*:\s*/i, '');

@@ -250,7 +250,7 @@ export function arenaPage(ctx: SiteContext, day: Day, deck?: Deck): string {
     .map((level) => {
       const list = exercises.filter((e) => e.level === level);
       if (!list.length) return '';
-      return `<section class="panel level-group" style="overflow:hidden"><h3 class="pad" style="padding-bottom:8px">${LEVEL_EMOJI[level]} ${LEVEL_NAME[level]} <span class="muted" style="font-size:14px;font-family:Montserrat">· ${level === 'green' ? 'forme 1' : level === 'yellow' ? 'tous → forme 2' : 'un → forme 3'}</span></h3>
+      return `<section class="panel level-group" style="overflow:hidden"><h3 class="pad" style="padding-bottom:8px">${LEVEL_EMOJI[level]} ${LEVEL_NAME[level]} <span class="muted" style="font-size:14px;font-family:Montserrat">· ${level === 'green' ? 'un → forme 1' : level === 'yellow' ? 'forme 2' : 'un, avec un 🟢 et le 🟡 → forme 3'}</span></h3>
 <ul class="ex-list">${list.map((e) => exerciseItem(e, `<a class="btn btn-sm btn-2" href="${requestUrl(e)}" target="_blank" rel="noopener">Capturer<span class="sr"> ${esc(e.title)}</span></a>`)).join('')}</ul></section>`;
     })
     .join('');
