@@ -1,0 +1,19 @@
+.github/workflows/site.yml
+  s_2ce2b367bcb77b::t_f62e661f2972e0 33,38,57-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b8537f1c4a3d6d26c628adaa81cd7b2471ca0eb6",
+  "prompts": {},
+  "sessions": {
+    "s_2ce2b367bcb77b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67001739-13d2-443b-9b97-d455902f08af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  }
+}
