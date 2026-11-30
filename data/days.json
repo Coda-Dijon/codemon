@@ -1,0 +1,16 @@
+{
+  "promo": "2026",
+  "year": 2026,
+  "days": [
+    { "day": 7,  "icon": "⏰", "world": "hawkins" },
+    { "day": 8,  "icon": "📋", "world": "hawkins" },
+    { "day": 9,  "icon": "📈", "world": "hawkins" },
+    { "day": 10, "icon": "🐚", "world": "hawkins" },
+    { "day": 11, "icon": "💧", "world": "hawkins" },
+    { "day": 14, "icon": "🔍", "world": "upside" },
+    { "day": 15, "icon": "🦄", "world": "upside" },
+    { "day": 16, "icon": "📡", "world": "upside" },
+    { "day": 17, "icon": "🧬", "world": "upside" },
+    { "day": 18, "icon": "🛡️", "world": "upside" }
+  ]
+}

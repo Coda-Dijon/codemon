@@ -1,0 +1,10 @@
+[
+  { "login": "lutin-alice", "team": "Les Grelots", "active": true },
+  { "login": "lutin-yanis", "team": "Les Rennes", "active": true },
+  { "login": "lutin-chloe", "team": "Les Flocons", "active": true },
+  { "login": "lutin-mehdi", "team": "Les Sucres d'orge", "active": true },
+  { "login": "lutin-ines", "team": "Les Grelots", "active": true },
+  { "login": "lutin-bob", "team": "Les Flocons", "active": true },
+  { "login": "lutin-lea", "team": "Les Rennes", "active": true },
+  { "login": "lutin-tom", "team": "Les Sucres d'orge", "active": false }
+]

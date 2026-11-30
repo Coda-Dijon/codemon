@@ -1,0 +1,31 @@
+{
+  "name": "codemon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Codémon, la ligue des lutins : gamification des journées d'entraînement sans IA (Coda).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "gen:issue-form": "tsx src/gen-issue-form.ts",
+    "check:issue-form": "tsx src/gen-issue-form.ts --check",
+    "extract:sprites": "tsx scripts/extract-sprites.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "serve": "FAKE_ISSUES=tests/fixtures/issues.json PLAYERS_FILE=tests/fixtures/players.json TODAY=14 BASE_PATH=/ tsx src/build.ts && npx --yes serve@14.2.4 dist",
+    "serve:real": "BASE_PATH=/ tsx src/build.ts && npx --yes serve@14.2.4 dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.11"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.1.1",
+    "highlight.js": "^11.12.0",
+    "marked": "^15.0.12"
+  }
+}
