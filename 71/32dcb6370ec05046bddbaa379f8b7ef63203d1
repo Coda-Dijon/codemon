@@ -1,0 +1,19 @@
+.gitignore
+  s_9553cc8dfe1ed7::t_e52957b903b68a 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7132dcb6370ec05046bddbaa379f8b7ef63203d1",
+  "prompts": {},
+  "sessions": {
+    "s_9553cc8dfe1ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d9fa7c2-c4ef-48b8-8e82-da7e71e7c567",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  }
+}
