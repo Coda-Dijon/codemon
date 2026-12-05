@@ -160,6 +160,44 @@ details.day.future{opacity:.6}
 .kbd-hint{font-size:12px;color:var(--muted);text-align:center}
 kbd{font-family:var(--mono);font-size:11px;padding:1px 5px;border:1px solid var(--line);border-radius:4px}
 
+/* Ancrage · tirage au sort */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chapter{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13px Montserrat,sans-serif;text-align:left;cursor:pointer}
+.chapter .num,.history .num{font-family:var(--anton);font-size:20px;color:var(--muted);min-width:26px;text-align:center}
+.chapter.done .num{color:var(--accent)}
+.chapter[aria-pressed=true]{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 14px -4px var(--glow)}
+.chapter[aria-pressed=true] .num{color:var(--accent)}
+.draw-result{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:12px;background:radial-gradient(circle,var(--surface-2),transparent 75%)}
+.winner{font-family:var(--anton);font-weight:400;font-size:clamp(28px,6vw,44px);letter-spacing:1px;color:var(--accent);text-shadow:0 0 12px var(--glow);overflow-wrap:anywhere}
+.winner.spin{color:var(--muted);text-shadow:none}
+.winner.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.draw .btn[disabled]{opacity:.5;cursor:not-allowed}
+.presence{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.presence label{display:grid;grid-template-columns:32px 20px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.presence input{width:18px;height:18px;accent-color:var(--accent)}
+.presence span.muted{font-size:12px}
+.history{list-style:none;margin:0;padding:0}
+.history li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 90px;gap:10px;align-items:center;min-height:48px;border-top:1px solid var(--line)}
+.history li:first-child{border-top:0}
+.history .t{font-size:14px}
+.guide :is(h2,h3){margin:18px 0 8px}
+.guide table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:14px;margin:0 0 12px}
+.guide :is(th,td){border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.guide pre{overflow-x:auto;padding:12px;border-radius:10px;background:#000;border:1px solid var(--line)}
+.guide blockquote{margin:0 0 12px;padding:8px 14px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0}
+.guide hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.guide-layout{display:grid;gap:20px;align-items:start}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px}
+.toc a:hover{background:var(--surface-2);color:var(--accent)}
+.toc .toc-3 a{padding-left:22px;font-size:13px;color:var(--muted)}
+.guide :is(h2,h3){scroll-margin-top:16px}
+.guide .anchor{opacity:0;margin-left:6px;font-size:.8em;color:var(--muted);text-decoration:none}
+.guide :is(h2,h3):hover .anchor,.guide .anchor:focus{opacity:1}
+@media (min-width:900px){.guide-layout{grid-template-columns:260px minmax(0,1fr)}.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}}
+
 footer{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
 
 /* Coloration de code (thème sombre de codadvent.fr) */
@@ -170,7 +208,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
   .two-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){
-  .garland span,.bar>i{animation:none!important}
+  .garland span,.bar>i,.winner.pop{animation:none!important}
   .fc-inner{transition:opacity .25s}
   .fc.flipped .fc-inner{transform:none}
   .fc-back{transform:none;opacity:0}

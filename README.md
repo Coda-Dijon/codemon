@@ -15,6 +15,10 @@ Chaque exercice validé par le formateur fait capturer ou évoluer une créature
    - pose **✅** : capture validée, ta créature apparaît dans ton Codédex en quelques minutes ;
    - ou pose **🔁 à revoir** : lis son retour, corrige, puis commente **« corrigé »** dans l'issue.
 
+### 🎲 L'ancrage du matin
+
+Chaque matin, une personne tirée au sort anime **40 minutes** sur le chapitre de la veille, construites en **4C**. Tout le monde prépare sa session la veille au soir, avec le guide [`ancrage.md`](ancrage.md), aussi affiché sur la page **Ancrage** du site (`/ancrage/`). Le tirage a lieu sur la page `/tirage/` : chaque personne passe une fois avant que quiconque passe une deuxième fois.
+
 ### Une créature par journée, trois formes
 
 Chaque journée a sa créature. Elle grandit au fil des exercices validés **ce jour-là** :

@@ -2,7 +2,7 @@ import { BASE, NEW_REQUEST_URL, SITE_URL, SOCIAL_IMAGE } from '../config.ts';
 import type { World } from '../types.ts';
 import { esc } from './md.ts';
 
-export type NavKey = 'ligue' | 'arene' | 'codedex' | 'flashcards' | 'none';
+export type NavKey = 'ligue' | 'arene' | 'codedex' | 'flashcards' | 'ancrage' | 'none';
 
 export interface PageOptions {
   /** Chemin de la page relatif à la racine du site, ex. « day/10/ » (« » pour l'accueil). */
@@ -90,6 +90,7 @@ ${socialMeta(o)}
   <nav class="main" aria-label="Navigation principale">
     ${navLink('ligue', o.nav, BASE, 'Ligue')}
     ${navLink('arene', o.nav, `${BASE}day/`, 'Arènes')}
+    ${navLink('ancrage', o.nav, `${BASE}ancrage/`, 'Ancrage')}
     <a href="${BASE}player/LOGIN/" data-my-codedex="${BASE}player/LOGIN/" ${o.nav === 'codedex' ? 'aria-current="page"' : ''} hidden>Mon Codédex</a>
     <a href="${NEW_REQUEST_URL}" target="_blank" rel="noopener">Demander une capture ↗</a>
   </nav>

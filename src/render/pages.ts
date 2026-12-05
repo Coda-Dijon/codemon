@@ -1,8 +1,8 @@
 import { BASE, LEVEL_EMOJI, LEVEL_NAME, NEW_REQUEST_URL, requestUrl } from '../config.ts';
 import type { DayProgress, ExerciseProgress, League, NextGoal, PlayerStanding } from '../league.ts';
 import { pad } from '../parse/contenu.ts';
-import type { CaptureRequest, Day, Deck, Exercise, ExerciseStatus, Level } from '../types.ts';
-import { esc, md, mdInline } from './md.ts';
+import type { CaptureRequest, Day, Deck, Exercise, ExerciseStatus, Level, Player } from '../types.ts';
+import { esc, md, mdInline, mdWithToc } from './md.ts';
 import { sprite } from './sprite.ts';
 
 export interface SiteContext {
@@ -305,6 +305,70 @@ export function flashcardsPage(ctx: SiteContext, day: Day, deck: Deck): string {
   <a class="btn btn-2" href="${dayUrl(day.day)}">Retour à l'arène</a>
   <p class="muted" style="margin:0;font-size:12px">Tes réponses restent dans ce navigateur. Les flashcards ne rapportent pas d'XP.</p>
 </section>`;
+}
+
+/** Page de tirage au sort de l'animateur·rice de la mini-session d'ancrage (logique dans assets/js/tirage.js). */
+export function tiragePage(ctx: SiteContext, players: Player[]): string {
+  const data = {
+    players: players.map((p) => p.login),
+    days: ctx.days.map((d) => ({ day: d.day, title: d.title, icon: d.icon })),
+  };
+  const chapters = ctx.days
+    .map((d) => `<button type="button" class="chapter" data-day="${d.day}" aria-pressed="false"><span class="num">${d.day}</span><span class="t">${d.icon} ${esc(d.title)}</span></button>`)
+    .join('');
+  const presence = players
+    .map(
+      (p) => `<li><label>${avatar(p.login, 32)}<input type="checkbox" data-present="${esc(p.login)}" checked><span class="login">${esc(p.login)}</span><span class="muted" data-count="${esc(p.login)}"></span></label></li>`,
+    )
+    .join('');
+  return `<section class="stack" style="gap:6px">
+  <span class="eyebrow">Ancrage · 40 min · 4C</span>
+  <h1 class="glow" style="font-size:40px">Qui anime ce matin ?</h1>
+  <p class="muted" style="margin:0">Chaque matin, une personne tirée au sort anime 40 minutes d'ancrage sur le chapitre de la veille. Tout le monde passe une fois avant que quiconque passe une deuxième fois.</p>
+  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-2 btn-sm" href="${BASE}ancrage/">📘 Préparer sa session : le guide</a><a class="btn btn-2 btn-sm" href="${BASE}ancrage/#après-la-session--retour-formatif">📝 Grille de retour</a></div>
+</section>
+<script type="application/json" id="tirage-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<noscript><p class="panel pad">Active JavaScript pour lancer le tirage.</p></noscript>
+<section class="panel pad stack" aria-labelledby="chap-title">
+  <h2 id="chap-title" style="font-size:20px">1. Le chapitre à ancrer</h2>
+  <div class="chapters" role="group" aria-label="Chapitre à ancrer">${chapters}</div>
+</section>
+<div class="two-cols">
+  <section class="panel pad stack draw" aria-labelledby="draw-title">
+    <h2 id="draw-title" style="font-size:20px">2. Le tirage</h2>
+    <div class="draw-result" data-result aria-live="polite"><span class="muted">Choisis un chapitre puis lance le tirage.</span></div>
+    <button type="button" class="btn" data-draw>🎲 Tirer au sort</button>
+    <p class="muted" data-hint style="margin:0;font-size:13px"></p>
+  </section>
+  <section class="panel pad stack" aria-labelledby="presence-title">
+    <h2 id="presence-title" style="font-size:20px">Présent·es</h2>
+    <p class="muted" style="margin:0;font-size:13px">Décoche les absent·es : ils et elles ne sont pas tiré·es.</p>
+    <ul class="presence">${presence}</ul>
+  </section>
+</div>
+<section class="panel pad stack" aria-labelledby="hist-title">
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 id="hist-title" style="font-size:20px">Historique</h2><button type="button" class="btn btn-2 btn-sm" data-reset>Réinitialiser</button></div>
+  <ol class="history" data-history></ol>
+  <p class="muted" style="margin:0;font-size:12px">L'historique reste dans ce navigateur : lance toujours le tirage depuis le même poste.</p>
+</section>`;
+}
+
+/** Guide de préparation de la mini-session d'ancrage (ancrage.md), avec sommaire et ancres. */
+export function ancragePage(guideMd: string): string {
+  const { html, toc } = mdWithToc(guideMd);
+  const items = toc
+    .map((t) => `<li class="toc-${t.level}"><a href="#${esc(t.id)}">${esc(t.text)}</a></li>`)
+    .join('');
+  return `<section class="stack" style="gap:6px">
+  <span class="eyebrow">Ancrage · 40 min · 4C</span>
+  <h1 class="glow" style="font-size:40px">Préparer sa mini-session</h1>
+  <p class="muted" style="margin:0">Une mini-session de 40 minutes pour ancrer le chapitre de la veille. Tout le monde la prépare, une personne tirée au sort l'anime.</p>
+  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-sm" href="${BASE}tirage/">🎲 Qui anime ce matin ? Le tirage</a></div>
+</section>
+<div class="guide-layout">
+  <nav class="panel pad toc" aria-labelledby="toc-title"><h2 id="toc-title" class="eyebrow" style="margin:0 0 8px">Sommaire</h2><ol>${items}</ol></nav>
+  <article class="panel pad notes guide">${html}<p style="margin-top:20px"><a href="#top">↑ Revenir en haut</a></p></article>
+</div>`;
 }
 
 export function notFoundPage(): string {
