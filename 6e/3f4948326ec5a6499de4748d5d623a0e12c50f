@@ -1,0 +1,34 @@
+src/build.ts
+  s_9553cc8dfe1ed7::t_95ca11a88e6b7c 52
+README.md
+  s_9553cc8dfe1ed7::t_95ca11a88e6b7c 20
+src/render/pages.ts
+  s_9553cc8dfe1ed7::t_2646a4fe9f2ced 328,366
+  s_9553cc8dfe1ed7::t_95ca11a88e6b7c 326-327,365
+ancrage.md
+  s_9553cc8dfe1ed7::t_4012cddb57c812 3,5,10,121,123,125
+  s_9553cc8dfe1ed7::t_2646a4fe9f2ced 7,126-127,129,133
+assets/js/tirage.js
+  s_9553cc8dfe1ed7::t_95ca11a88e6b7c 79,189,192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e3f4948326ec5a6499de4748d5d623a0e12c50f",
+  "prompts": {},
+  "humans": {
+    "h_0a88d9aba8622a": {
+      "author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_9553cc8dfe1ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d9fa7c2-c4ef-48b8-8e82-da7e71e7c567",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  }
+}
