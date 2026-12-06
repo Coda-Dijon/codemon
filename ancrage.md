@@ -1,13 +1,13 @@
 # Ancrage · une mini-session de 40 min pour le chapitre de la veille
 
-Chaque matin, on commence par **40 minutes d'ancrage** sur le chapitre de la veille. C'est une personne de la promo qui l'anime, **tirée au sort** le matin même. Comme le tirage n'a lieu qu'au début de la séance, **tout le monde prépare sa session** la veille au soir (compte 30 à 45 min de préparation).
+Chaque matin, on commence par **40 minutes d'ancrage** sur le chapitre de la veille. À la fin de chaque chapitre, **une personne est tirée au sort** : c'est elle, et elle seule, qui **prépare la session le soir même et l'anime le lendemain matin** (compte 30 à 45 min de préparation).
 
-Ton but n'est **pas de refaire le cours**. Tu dois faire **pratiquer** le groupe pour que le concept tienne dans la durée. On construit la session en **[4C](#les-4c-minute-par-minute)** (*Training From the Back of the Room*, Sharon Bowman) :
+Ton rôle est de faire **pratiquer** le groupe pour que le concept tienne dans la durée. On construit la session en **[4C](#les-4c-minute-par-minute)** (*Training From the Back of the Room*, Sharon Bowman) :
 
-> 🗣️ **Celui ou celle qui parle et qui fait, c'est celui ou celle qui apprend.**
+> **Celui ou celle qui parle et qui fait, c'est celui ou celle qui apprend.**
 > Si tu parles pendant 30 minutes, c'est toi qui auras appris, pas le groupe.
 
-**Par où commencer ?** Lis les [4C](#les-4c-minute-par-minute) et les [règles d'or](#les-règles-dor), remplis [ta fiche de préparation](#ta-fiche-de-préparation) en t'inspirant de [l'exemple rempli](#exemple-rempli--chapitre-2--le-registre-corrompu), puis relis la [grille de retour](#après-la-session--retour-formatif) : c'est sur elle que portera le feedback.
+**Par où commencer ?** Lis les [4C](#les-4c-minute-par-minute) et les [règles d'or](#les-règles-dor), remplis [ta fiche de préparation](#ta-fiche-de-préparation) en t'inspirant de [l'exemple rempli](#exemple-rempli--chapitre-2--le-registre-corrompu), puis jette un œil à la [mini rétro](#après-la-session--mini-rétro) qui clôt la session.
 
 ---
 
@@ -118,22 +118,16 @@ Un exemple sur un chapitre **hors programme** des 10 journées : le chapitre 2 d
 
 ---
 
-## Après la session · retour formatif
+## Après la session · mini rétro
 
-Pas de note : ce retour sert à progresser. Le formateur et 2 personnes de la promo remplissent la grille juste après la session.
+5 minutes juste après les 40 minutes, **en plus** de la session. Pas de note : la rétro sert à progresser. C'est le formateur qui la facilite, pas la personne qui vient d'animer.
 
-| Critère | ⭐ | ⭐⭐ | ⭐⭐⭐ |
-|---|---|---|---|
-| **Accroche** (C1) : le groupe est entré dans le sujet | | | |
-| **Clarté** (C2) : une idée claire, des exemples justes | | | |
-| **Pratique réelle** (C3) : le groupe a vraiment fait quelque chose | | | |
-| **Conclusions** (C4) : c'est le groupe qui a résumé | | | |
-| **Minutage** : 40 min tenues, chaque C à peu près dans son temps | | | |
-| **Justesse technique** : aucune erreur sur le concept | | | |
+1. **ROTI** (1 min) : chacun·e montre de 1 à 5 doigts, en même temps. *Ce que ces 40 minutes m'ont apporté, par rapport au temps passé.*
+2. **Ce qui a bien marché** (2 min) : un post-it par personne, lu à voix haute.
+3. **Une chose à essayer la prochaine fois** (2 min) : idem. On garde la plus citée.
 
-- ➕ **Ce qui a bien marché** :
-- 🔁 **Une chose à essayer la prochaine fois** :
+La personne qui a animé écoute, remercie, et note dans son `ancrage-jour-NN.md` ce qui a bien marché et la chose à essayer retenue.
 
 ---
 
-🎲 Le tirage du jour se fait sur la page **[Tirage du site Codémon](https://coda-dijon.github.io/codemon/tirage/)** : chaque personne passe une fois avant que quiconque passe une deuxième fois.
+Le tirage se fait chaque fin de chapitre sur la page **[Tirage du site Codémon](https://coda-dijon.github.io/codemon/tirage/)** : chaque personne passe une fois avant que quiconque passe une deuxième fois.

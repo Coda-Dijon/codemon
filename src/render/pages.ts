@@ -323,9 +323,9 @@ export function tiragePage(ctx: SiteContext, players: Player[]): string {
     .join('');
   return `<section class="stack" style="gap:6px">
   <span class="eyebrow">Ancrage · 40 min · 4C</span>
-  <h1 class="glow" style="font-size:40px">Qui anime ce matin ?</h1>
-  <p class="muted" style="margin:0">Chaque matin, une personne tirée au sort anime 40 minutes d'ancrage sur le chapitre de la veille. Tout le monde passe une fois avant que quiconque passe une deuxième fois.</p>
-  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-2 btn-sm" href="${BASE}ancrage/">📘 Préparer sa session : le guide</a><a class="btn btn-2 btn-sm" href="${BASE}ancrage/#après-la-session--retour-formatif">📝 Grille de retour</a></div>
+  <h1 class="glow" style="font-size:40px">Qui anime demain matin ?</h1>
+  <p class="muted" style="margin:0">À la fin de chaque chapitre, on tire au sort la personne qui prépare et anime, le lendemain matin, 40 minutes d'ancrage sur ce chapitre. Tout le monde passe une fois avant que quiconque passe une deuxième fois.</p>
+  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-2 btn-sm" href="${BASE}ancrage/">Préparer sa session : le guide</a><a class="btn btn-2 btn-sm" href="${BASE}ancrage/#après-la-session--mini-rétro">La mini rétro</a></div>
 </section>
 <script type="application/json" id="tirage-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <noscript><p class="panel pad">Active JavaScript pour lancer le tirage.</p></noscript>
@@ -362,8 +362,8 @@ export function ancragePage(guideMd: string): string {
   return `<section class="stack" style="gap:6px">
   <span class="eyebrow">Ancrage · 40 min · 4C</span>
   <h1 class="glow" style="font-size:40px">Préparer sa mini-session</h1>
-  <p class="muted" style="margin:0">Une mini-session de 40 minutes pour ancrer le chapitre de la veille. Tout le monde la prépare, une personne tirée au sort l'anime.</p>
-  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-sm" href="${BASE}tirage/">🎲 Qui anime ce matin ? Le tirage</a></div>
+  <p class="muted" style="margin:0">Une mini-session de 40 minutes pour ancrer le chapitre de la veille. Une personne tirée au sort la prépare et l'anime.</p>
+  <div class="row" style="flex-wrap:wrap;margin-top:6px"><a class="btn btn-sm" href="${BASE}tirage/">Qui anime demain ?</a></div>
 </section>
 <div class="guide-layout">
   <nav class="panel pad toc" aria-labelledby="toc-title"><h2 id="toc-title" class="eyebrow" style="margin:0 0 8px">Sommaire</h2><ol>${items}</ol></nav>

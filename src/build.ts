@@ -49,7 +49,7 @@ html('', { title: 'Ligue', description: `La ligue des elfes : ${PITCH}`, nav: 'l
 html('404.html', { title: 'Perdu', description: 'Page introuvable', nav: 'none', world: 'upside', body: notFoundPage() });
 // Le guide est affiché sans son titre H1 (la page a le sien).
 const guide = readFileSync('ancrage.md', 'utf8').replace(/^# .*\n/, '');
-html('ancrage/', { title: 'Ancrage', description: "Préparer une mini-session de 40 min en 4C pour ancrer le chapitre de la veille : template, exemple et grille de retour.", nav: 'ancrage', body: ancragePage(guide) });
+html('ancrage/', { title: 'Ancrage', description: "Préparer une mini-session de 40 min en 4C pour ancrer le chapitre de la veille : template, exemple et mini rétro.", nav: 'ancrage', body: ancragePage(guide) });
 html('tirage/', { title: 'Tirage', description: "Tirage au sort de l'animateur·rice de la mini-session d'ancrage du matin.", nav: 'ancrage', scripts: ['tirage.js'], body: tiragePage(ctx, data.players.filter((p) => p.active)) });
 html('day/', { title: 'Arènes', description: `Les 10 arènes de Codémon. ${PITCH}`, nav: 'arene', body: arenasIndexPage(ctx) });
 

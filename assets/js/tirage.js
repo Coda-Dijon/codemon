@@ -76,7 +76,7 @@
     var box = el('div', { class: 'stack', style: 'gap:4px;align-items:center' });
     box.appendChild(el('span', { class: 'eyebrow' }, 'Chapitre ' + day + (info ? ' · ' + info.title : '')));
     box.appendChild(el('strong', { class: 'winner' + (animated ? ' pop' : '') }, login));
-    box.appendChild(el('span', { class: 'muted', style: 'font-size:13px' }, 'anime l\'ancrage de ce matin · 40 min'));
+    box.appendChild(el('span', { class: 'muted', style: 'font-size:13px' }, 'prépare et anime l\'ancrage de demain matin · 40 min'));
     resultEl.appendChild(img);
     resultEl.appendChild(box);
   }
@@ -186,10 +186,10 @@
   }
 
   function defaultChapter() {
-    // Le chapitre de la veille : le plus grand jour de chapitre strictement avant aujourd'hui.
+    // Le chapitre du jour (tirage en fin de chapitre) : le plus grand jour de chapitre jusqu'à aujourd'hui inclus.
     var now = new Date();
     var today = now.getMonth() === 11 ? now.getDate() : 0;
-    var before = data.days.filter(function (d) { return d.day < today; });
+    var before = data.days.filter(function (d) { return d.day <= today; });
     if (before.length) return before[before.length - 1].day;
     var free = data.days.filter(function (d) { return !history[d.day]; });
     return (free[0] || data.days[0]).day;

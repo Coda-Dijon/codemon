@@ -17,7 +17,7 @@ Chaque exercice validé par le formateur fait capturer ou évoluer une créature
 
 ### 🎲 L'ancrage du matin
 
-Chaque matin, une personne tirée au sort anime **40 minutes** sur le chapitre de la veille, construites en **4C**. Tout le monde prépare sa session la veille au soir, avec le guide [`ancrage.md`](ancrage.md), aussi affiché sur la page **Ancrage** du site (`/ancrage/`). Le tirage a lieu sur la page `/tirage/` : chaque personne passe une fois avant que quiconque passe une deuxième fois.
+Chaque matin, **40 minutes** d'ancrage sur le chapitre de la veille, construites en **4C** et suivies d'une mini rétro. À la fin de chaque chapitre, une personne est tirée au sort : elle seule prépare la session le soir même et l'anime le lendemain, avec le guide [`ancrage.md`](ancrage.md), aussi affiché sur la page **Ancrage** du site (`/ancrage/`). Le tirage a lieu sur la page `/tirage/` : chaque personne passe une fois avant que quiconque passe une deuxième fois.
 
 ### Une créature par journée, trois formes
 
