@@ -19,6 +19,10 @@ export const TRAINER_LEVELS = [
   { min: 100, name: 'Elfe confirmé' },
   { min: 250, name: 'Chasseur de Démogorgon' },
   { min: 500, name: 'Gardien du Pôle Nord' },
+  { min: 800, name: "Explorateur de l'Upside Down" },
+  { min: 1100, name: 'Maître des rennes' },
+  { min: 1500, name: 'Héros de Hawkins' },
+  { min: 2000, name: 'Légende de Codémon' },
 ] as const;
 
 export function trainerLevel(xp: number) {

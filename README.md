@@ -65,7 +65,7 @@ Chaque exercice validé rapporte des XP selon sa difficulté :
 | 👑 exercice boss du Conseil des 4 (vendredis 11 et 18) | +100 |
 
 - Un exercice ne rapporte qu'**une fois**, même si tu le fais valider deux fois.
-- Les XP fixent ton **niveau** : Elfe stagiaire (0), Elfe confirmé (100), Chasseur de Démogorgon (250), Gardien du Pôle Nord (500). La barre sous ton profil indique combien il te manque pour le suivant.
+- Les XP fixent ton **niveau** : Elfe stagiaire (0), Elfe confirmé (100), Chasseur de Démogorgon (250), Gardien du Pôle Nord (500), Explorateur de l'Upside Down (800), Maître des rennes (1 100), Héros de Hawkins (1 500), Légende de Codémon (2 000). La barre sous ton profil indique combien il te manque pour le suivant.
 - **Classement individuel** : XP décroissants. En cas d'égalité, celui qui a atteint son total en premier passe devant.
 - **Classement par équipe** : la **moyenne** des XP des membres, pour que les petites équipes ne soient pas désavantagées.
 - Les **flashcards ne rapportent pas d'XP** : seul le formateur valide une avancée. Elles servent à réviser, et tes réponses (« Je savais » / « À revoir ») restent dans ton navigateur, personne d'autre ne les voit.

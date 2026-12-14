@@ -44,6 +44,7 @@ describe('formes de créature', () => {
 describe('niveaux de dresseur', () => {
   it.each([
     [0, 'Elfe stagiaire'], [99, 'Elfe stagiaire'], [100, 'Elfe confirmé'], [250, 'Chasseur de Démogorgon'], [500, 'Gardien du Pôle Nord'],
+    [799, 'Gardien du Pôle Nord'], [800, "Explorateur de l'Upside Down"], [1100, 'Maître des rennes'], [1500, 'Héros de Hawkins'], [2000, 'Légende de Codémon'], [9999, 'Légende de Codémon'],
   ])('%i XP → %s', (xp, name) => expect(trainerLevel(xp).name).toBe(name));
 });
 
