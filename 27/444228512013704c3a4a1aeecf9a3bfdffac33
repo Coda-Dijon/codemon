@@ -1,0 +1,28 @@
+src/league.ts
+  s_9553cc8dfe1ed7::t_abadab315d9f5e 22-25
+README.md
+  s_9553cc8dfe1ed7::t_abadab315d9f5e 68
+tests/league.test.ts
+  s_9553cc8dfe1ed7::t_abadab315d9f5e 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "27444228512013704c3a4a1aeecf9a3bfdffac33",
+  "prompts": {},
+  "humans": {
+    "h_0a88d9aba8622a": {
+      "author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_9553cc8dfe1ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d9fa7c2-c4ef-48b8-8e82-da7e71e7c567",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yoan Thirion <yoan.thirion@gmail.com>"
+    }
+  }
+}
